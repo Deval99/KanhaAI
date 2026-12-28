@@ -1,0 +1,194 @@
+[
+  {
+    "id": "BG-2.13",
+    "chapter": 2,
+    "verse": 13,
+    "sanskrit": "देहिनोऽस्मिन्यथा देहे कौमारं यौवनं जरा। तथा देहान्तरप्राप्तिर्धीरस्तत्र न मुह्यति॥",
+    "transliteration": "dehino 'smin yathā dehe kaumāraṁ yauvanaṁ jarā | tathā dehāntara-prāptir dhīras tatra na muhyati",
+    "themes": ["change", "grief", "steadiness", "acceptance"],
+    "life_situations": ["loss", "grief", "fear of change", "growing up", "uncertainty"],
+    "translations": {
+      "en": "Just as the self passes through childhood, youth, and old age in this body, change continues naturally. A calm, steady person is not overwhelmed by it.",
+      "hi": "जैसे इस शरीर में बचपन, जवानी और बुढ़ापा स्वाभाविक रूप से आते हैं, वैसे ही परिवर्तन भी स्वाभाविक है। धैर्यवान व्यक्ति इससे विचलित नहीं होता।",
+      "gu": "જેમ આ શરીરમાં બાળપણ, યુવાની અને ઘડપણ સ્વાભાવિક રીતે આવે છે, તેમ પરિવર્તન પણ સહજ છે. ધીર વ્યક્તિ તેનાથી વિચલિત થતી નથી."
+    },
+    "source_name": "Original plain-language paraphrase for prototype (replace with verified open-licensed dataset in v1.1)",
+    "license": "Prototype-Paraphrase"
+  },
+  {
+    "id": "BG-2.14",
+    "chapter": 2,
+    "verse": 14,
+    "sanskrit": "मात्रास्पर्शास्तु कौन्तेय शीतोष्णसुखदुःखदाः। आगमापायिनोऽनित्यास्तांस्तितिक्षस्व भारत॥",
+    "transliteration": "mātrā-sparśās tu kaunteya śītoṣṇa-sukha-duḥkha-dāḥ | āgamāpāyino 'nityās tāṁs titikṣasva bhārata",
+    "themes": ["endurance", "impermanence", "emotional balance", "patience"],
+    "life_situations": ["hard times", "heartbreak", "sadness", "exam stress", "disappointment", "tough day"],
+    "translations": {
+      "en": "Feelings of comfort and pain come and go like heat and cold. Because they are temporary, learn to let them pass steadily.",
+      "hi": "सुख और दुख सर्दी और गर्मी की तरह आते-जाते रहते हैं। ये अस्थायी हैं, इसलिए धैर्य से इन्हें गुज़रने दो।",
+      "gu": "સુખ અને દુઃખ ઠંડી અને ગરમીની જેમ આવે છે અને જાય છે. તે અસ્થાયી છે, તેથી ધીરજથી તેમને પસાર થવા દો."
+    },
+    "source_name": "Original plain-language paraphrase for prototype",
+    "license": "Prototype-Paraphrase"
+  },
+  {
+    "id": "BG-2.47",
+    "chapter": 2,
+    "verse": 47,
+    "sanskrit": "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन। मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि॥",
+    "transliteration": "karmaṇy evādhikāras te mā phaleṣu kadācana | mā karma-phala-hetur bhūr mā te saṅgo 'stv akarmaṇi",
+    "themes": ["duty", "effort", "detachment", "focus"],
+    "life_situations": ["exam anxiety", "fear of failure", "career pressure", "overthinking results", "work stress"],
+    "translations": {
+      "en": "Your right is to your sincere effort alone, never to anxious control over the outcome. Do not let results paralyze you—and do not slip into inaction.",
+      "hi": "तुम्हारा अधिकार केवल सच्चे प्रयास पर है, परिणामों की चिंता पर नहीं। न फल के पीछे भागो और न ही कर्म से मुख मोड़ो।",
+      "gu": "તમારો અધિકાર ફક્ત સાચા પ્રયત્ન પર છે, પરિણામની ચિંતા પર નહીં. પરિણામથી ડરીને કર્મ કરવાનું છોડો નહીં."
+    },
+    "source_name": "Original plain-language paraphrase for prototype",
+    "license": "Prototype-Paraphrase"
+  },
+  {
+    "id": "BG-2.48",
+    "chapter": 2,
+    "verse": 48,
+    "sanskrit": "योगस्थः कुरु कर्माणि सङ्गं त्यक्त्वा धनञ्जय। सिद्ध्यसिद्ध्योः समो भूत्वा समत्वं योग उच्यते॥",
+    "transliteration": "yoga-sthaḥ kuru karmāṇi saṅgaṁ tyaktvā dhanañjaya | siddhy-asiddhyoḥ samo bhūtvā samatvaṁ yoga ucyate",
+    "themes": ["equanimity", "balance", "work", "resilience"],
+    "life_situations": ["burnout", "failure", "success pressure", "comparison", "workplace stress"],
+    "translations": {
+      "en": "Act with a steady mind, letting go of clinging to victory or defeat. That even balance of mind is called yoga.",
+      "hi": "जीत और हार से अत्यधिक लगाव छोड़कर शांत मन से अपना कार्य करो। मन की यही समता योग कहलाती है।",
+      "gu": "જીત અને હારની અતિશય ચિંતા છોડીને સ્થિર મનથી તમારું કાર્ય કરો. મનનું આ સમત્વ જ યોગ છે."
+    },
+    "source_name": "Original plain-language paraphrase for prototype",
+    "license": "Prototype-Paraphrase"
+  },
+  {
+    "id": "BG-2.56",
+    "chapter": 2,
+    "verse": 56,
+    "sanskrit": "दुःखेष्वनुद्विग्नमनाः सुखेषु विगतस्पृहः। वीतरागभयक्रोधः स्थितधीर्मुनिरुच्यते॥",
+    "transliteration": "duḥkheṣv anudvigna-manāḥ sukheṣu vigata-spṛhaḥ | vīta-rāga-bhaya-krodhaḥ sthita-dhīr munir ucyate",
+    "themes": ["calm mind", "fearlessness", "anger", "steadiness"],
+    "life_situations": ["anxiety", "anger", "fear", "overthinking", "mood swings"],
+    "translations": {
+      "en": "One who is not shaken by sorrow, does not chase endless highs, and stays free from clinging, fear, and anger is truly steady-minded.",
+      "hi": "जो दुख में घबराता नहीं, सुख की लालसा में भटकता नहीं, और भय तथा क्रोध से मुक्त रहता है, वही स्थिर-बुद्धि है।",
+      "gu": "જે દુઃખમાં ગભરાતો નથી, સુખ પાછળ દોડતો નથી, અને ભય તથા ક્રોધથી મુક્ત રહે છે, તે જ સ્થિતધી છે."
+    },
+    "source_name": "Original plain-language paraphrase for prototype",
+    "license": "Prototype-Paraphrase"
+  },
+  {
+    "id": "BG-2.62",
+    "chapter": 2,
+    "verse": 62,
+    "sanskrit": "ध्यायतो विषयान्पुंसः सङ्गस्तेषूपजायते। सङ्गात्सञ्जायते कामः कामात्क्रोधोऽभिजायते॥",
+    "transliteration": "dhyāyato viṣayān puṁsaḥ saṅgas teṣūpajāyate | saṅgāt sañjāyate kāmaḥ kāmāt krodho 'bhijāyate",
+    "themes": ["anger", "craving", "overthinking", "habits"],
+    "life_situations": ["anger", "rumination", "comparison", "jealousy", "social media envy"],
+    "translations": {
+      "en": "When the mind keeps replaying a desire or comparison, attachment grows. Unmet craving quickly turns into frustration and anger.",
+      "hi": "जब मन बार-बार किसी इच्छा या तुलना को दोहराता है, तब आसक्ति बढ़ती है, और वही अधूरी इच्छा क्रोध का रूप ले लेती है।",
+      "gu": "જ્યારે મન વારંવાર કોઈ ઈચ્છા કે સરખામણીને વાગોળે છે, ત્યારે આસક્તિ વધે છે અને અપૂર્ણ ઈચ્છા ક્રોધ બની જાય છે."
+    },
+    "source_name": "Original plain-language paraphrase for prototype",
+    "license": "Prototype-Paraphrase"
+  },
+  {
+    "id": "BG-3.19",
+    "chapter": 3,
+    "verse": 19,
+    "sanskrit": "तस्मादसक्तः सततं कार्यं कर्म समाचर। असक्तो ह्याचरन्कर्म परमाप्नोति पूरुषः॥",
+    "transliteration": "tasmād asaktaḥ satataṁ kāryaṁ karma samācara | asakto hy ācaran karma param āpnoti pūruṣaḥ",
+    "themes": ["discipline", "action", "clarity", "consistency"],
+    "life_situations": ["procrastination", "burnout", "lack of motivation", "daily routine"],
+    "translations": {
+      "en": "Therefore, keep doing what needs to be done consistently, without mental burden or clinging. Calm action brings true growth.",
+      "hi": "इसलिए बिना मानसिक बोझ और आसक्ति के अपना आवश्यक कार्य निरंतर करते रहो। यही शांत कर्म तुम्हें आगे बढ़ाता है।",
+      "gu": "તેથી માનસિક ભાર અને આસક્તિ વગર તમારું જરૂરી કાર્ય નિરંતર કરતા રહો. આ શાંત કર્મ જ સાચી પ્રગતિ લાવે છે."
+    },
+    "source_name": "Original plain-language paraphrase for prototype",
+    "license": "Prototype-Paraphrase"
+  },
+  {
+    "id": "BG-6.5",
+    "chapter": 6,
+    "verse": 5,
+    "sanskrit": "उद्धरेदात्मनात्मानं नात्मानमवसादयेत्। आत्मैव ह्यात्मनो बन्धुरात्मैव रिपुरात्मनः॥",
+    "transliteration": "uddhared ātmanātmānaṁ nātmānam avasādayet | ātmaiva hy ātmano bandhur ātmaiva ripur ātmanaḥ",
+    "themes": ["self-compassion", "self-worth", "mindset", "growth"],
+    "life_situations": ["self-doubt", "low confidence", "failed exam", "self-blame", "giving up"],
+    "translations": {
+      "en": "Lift yourself up through your own steadiness—do not pull yourself down. Your own mind can be your closest friend or your harshest enemy.",
+      "hi": "स्वयं को अपने धैर्य से ऊपर उठाओ, खुद को कभी नीचा मत गिराओ। तुम्हारा मन ही तुम्हारा सबसे बड़ा मित्र या शत्रु बन सकता है।",
+      "gu": "પોતાની જાતને પોતાના ધૈર્યથી ઊંચી ઉઠાવો, પોતાને ક્યારેય નીચું ન પાડો. તમારું મન જ તમારો સાચો મિત્ર કે શત્રુ બની શકે છે."
+    },
+    "source_name": "Original plain-language paraphrase for prototype",
+    "license": "Prototype-Paraphrase"
+  },
+  {
+    "id": "BG-6.19",
+    "chapter": 6,
+    "verse": 19,
+    "sanskrit": "यथा दीपो निवातस्थो नेङ्गते सोपमा स्मृता। योगिनो यतचित्तस्य युञ्जतो योगमात्मनः॥",
+    "transliteration": "yathā dīpo nivāta-stho neṅgate sopamā smṛtā | yogino yata-cittasya yuñjato yogam ātmanaḥ",
+    "themes": ["focus", "stillness", "meditation", "calm"],
+    "life_situations": ["overthinking", "distraction", "restlessness", "lack of focus", "racing thoughts"],
+    "translations": {
+      "en": "Like a lamp flame standing still in a windless room, a steady mind rests quietly without flickering.",
+      "hi": "जैसे बिना हवा के स्थान पर दीपक की लौ शांत और स्थिर रहती है, वैसे ही संयमित मन भी अडिग और शांत रहता है।",
+      "gu": "જેમ પવન વગરની જગ્યાએ દીવાની જ્યોત શાંત અને સ્થિર રહે છે, તેમ સંયમિત મન પણ અડગ અને શાંત રહે છે."
+    },
+    "source_name": "Original plain-language paraphrase for prototype",
+    "license": "Prototype-Paraphrase"
+  },
+  {
+    "id": "BG-6.35",
+    "chapter": 6,
+    "verse": 35,
+    "sanskrit": "असंशयं महाबाहो मनो दुर्निग्रहं चलम्। अभ्यासेन तु कौन्तेय वैराग्येण च गृह्यते॥",
+    "transliteration": "asaṁśayaṁ mahā-bāho mano durnigrahaṁ calam | abhyāsena tu kaunteya vairāgyeṇa ca gṛhyate",
+    "themes": ["mind control", "practice", "overthinking", "patience"],
+    "life_situations": ["overthinking", "anxious thoughts", "habit change", "restless mind"],
+    "translations": {
+      "en": "No doubt the mind is restless and hard to calm. Yet through gentle daily practice and letting go, it steadily comes to rest.",
+      "hi": "निस्संदेह मन चंचल है और उसे शांत करना कठिन है, पर नियमित अभ्यास और अनावश्यक लगाव छोड़ने से वह धीरे-धीरे स्थिर हो जाता है।",
+      "gu": "નિઃશંક મન ચંચળ છે અને તેને શાંત કરવું મુશ્કેલ છે, પરંતુ નિયમિત અભ્યાસ અને બિનજરૂરી લગાવ છોડવાથી તે ધીમે ધીમે સ્થિર થાય છે."
+    },
+    "source_name": "Original plain-language paraphrase for prototype",
+    "license": "Prototype-Paraphrase"
+  },
+  {
+    "id": "BG-9.22",
+    "chapter": 9,
+    "verse": 22,
+    "sanskrit": "अनन्याश्चिन्तयन्तो मां ये जनाः पर्युपासते। तेषां नित्याभियुक्तानां योगक्षेमं वहाम्यहम्॥",
+    "transliteration": "ananyāś cintayanto māṁ ye janāḥ paryupāsate | teṣāṁ nityābhiyuktānāṁ yoga-kṣemaṁ vahāmy aham",
+    "themes": ["reassurance", "trust", "loneliness", "support"],
+    "life_situations": ["loneliness", "feeling unsupported", "fear of future", "worry"],
+    "translations": {
+      "en": "For those who stay steady with sincere trust and devotion, I look after what they lack and protect what they hold dear.",
+      "hi": "जो सच्चे विश्वास और स्थिर मन से जुड़े रहते हैं, उनके कल्याण और सुरक्षा का ध्यान मैं स्वयं रखता हूँ।",
+      "gu": "જે લોકો સાચા વિશ્વાસ અને સ્થિર મનથી જોડાયેલા રહે છે, તેમની જરૂરિયાત અને સુરક્ષાની કાળજી હું પોતે રાખું છું."
+    },
+    "source_name": "Original plain-language paraphrase for prototype",
+    "license": "Prototype-Paraphrase"
+  },
+  {
+    "id": "BG-18.66",
+    "chapter": 18,
+    "verse": 66,
+    "sanskrit": "सर्वधर्मान्परित्यज्य मामेकं शरणं व्रज। अहं त्वा सर्वपापेभ्यो मोक्षयिष्यामि मा शुचः॥",
+    "transliteration": "sarva-dharmān parityajya mām ekaṁ śaraṇaṁ vraja | ahaṁ tvā sarva-pāpebhyo mokṣayiṣyāmi mā śucaḥ",
+    "themes": ["letting go", "guilt", "relief", "comfort"],
+    "life_situations": ["guilt", "regret", "heavy burden", "overwhelm", "fear", "giving up"],
+    "translations": {
+      "en": "Set down every crushing burden and move forward with quiet trust. Let go of guilt and fear—do not grieve.",
+      "hi": "सभी भारी बोझ और अपराधबोध छोड़कर शांत विश्वास के साथ आगे बढ़ो। डरो मत और शोक मत करो।",
+      "gu": "બધા ભારે બોજ અને અપરાધભાવ છોડીને શાંત વિશ્વાસ સાથે આગળ વધો. ડરો નહીં અને શોક ન કરો."
+    },
+    "source_name": "Original plain-language paraphrase for prototype",
+    "license": "Prototype-Paraphrase"
+  }
+]

@@ -1,0 +1,27 @@
+name: kanha_ai
+description: Kanha AI - Your Gita Companion (Flutter mobile prototype)
+publish_to: "none"
+version: 0.1.0+1
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  http: ^1.2.2
+  shared_preferences: ^2.3.2
+
+# Enable in v1.4 when ready for live Android AdMob SSV + Firebase FCM:
+#   google_mobile_ads: ^5.1.0
+#   firebase_core: ^3.6.0
+#   firebase_messaging: ^15.1.3
+#   flutter_local_notifications: ^17.2.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true

@@ -1,0 +1,62 @@
+[
+  {
+    "slug": "overthinking",
+    "title": { "en": "Overthinking", "hi": "अधिक सोचना", "gu": "વધુ વિચારવું" },
+    "description": {
+      "en": "Practical Gita steps to quiet racing thoughts with gentle repetition and stillness.",
+      "hi": "मन के दौड़ते विचारों को शांत करने के लिए गीता के व्यावहारिक उपाय।",
+      "gu": "મનના દોડતા વિચારોને શાંત કરવા માટે ગીતાના વ્યવહારુ પગલાં."
+    },
+    "verse_ids": ["BG-6.19", "BG-6.35", "BG-2.56"]
+  },
+  {
+    "slug": "exam-anxiety",
+    "title": { "en": "Exam Anxiety", "hi": "परीक्षा तनाव", "gu": "પરીક્ષા ચિંતા" },
+    "description": {
+      "en": "Separate sincere preparation from fear of the final score.",
+      "hi": "परिणाम के डर से अलग होकर सच्ची तैयारी पर ध्यान केंद्रित करें।",
+      "gu": "પરિણામના ડરને છોડીને સાચી તૈયારી પર ધ્યાન આપો."
+    },
+    "verse_ids": ["BG-2.47", "BG-2.48", "BG-6.5"]
+  },
+  {
+    "slug": "burnout",
+    "title": { "en": "Burnout", "hi": "थकान व बर्नआउट", "gu": "થાક અને બર્નઆઉટ" },
+    "description": {
+      "en": "Work steadily without carrying unnecessary emotional weight.",
+      "hi": "बिना अनावश्यक मानसिक बोझ के संतुलित कार्य करने की कला।",
+      "gu": "બિનજરૂરી માનસિક ભાર વગર સંતુલિત કાર્ય કરવાની કળા."
+    },
+    "verse_ids": ["BG-2.48", "BG-3.19", "BG-2.14"]
+  },
+  {
+    "slug": "self-doubt",
+    "title": { "en": "Self-Doubt", "hi": "आत्म-संदेह", "gu": "આત્મ-શંકા" },
+    "description": {
+      "en": "Become a steady ally to yourself instead of your harshest critic.",
+      "hi": "खुद के सबसे बड़े आलोचक नहीं, बल्कि सच्चे मित्र बनें।",
+      "gu": "પોતાના સૌથી મોટા ટીકાકાર નહીં, પણ સાચા મિત્ર બનો."
+    },
+    "verse_ids": ["BG-6.5", "BG-18.66", "BG-9.22"]
+  },
+  {
+    "slug": "grief",
+    "title": { "en": "Grief & Loss", "hi": "शोक और हानि", "gu": "શોક અને નુકસાન" },
+    "description": {
+      "en": "Gentle perspective on impermanence and enduring difficult seasons.",
+      "hi": "अस्थायी समय को धैर्यपूर्वक सहने का शांत दृष्टिकोण।",
+      "gu": "અસ્થાયી સમયને ધીરજપૂર્વક સહન કરવાનો શાંત દૃષ્ટિકોણ."
+    },
+    "verse_ids": ["BG-2.13", "BG-2.14", "BG-18.66"]
+  },
+  {
+    "slug": "anger",
+    "title": { "en": "Anger & Envy", "hi": "क्रोध और तुलना", "gu": "ક્રોધ અને સરખામણી" },
+    "description": {
+      "en": "Notice how rumination turns into craving and anger before reacting.",
+      "hi": "प्रतिक्रिया देने से पहले समझें कि तुलना कैसे क्रोध में बदलती है।",
+      "gu": "પ્રતિક્રિયા આપતા પહેલા સમજો કે સરખામણી કેવી રીતે ક્રોધ બને છે."
+    },
+    "verse_ids": ["BG-2.62", "BG-2.56", "BG-6.35"]
+  }
+]

@@ -27,6 +27,7 @@ RAW_GITA_DIR = DATA_DIR / "raw" / "gita_gita"
 RAW_GU_CSV = DATA_DIR / "raw" / "bhagavad_gita_qa_gu" / "gujarati.csv"
 SAMPLE_PATH = DATA_DIR / "verses_sample.json"
 OUTPUT_PATH = DATA_DIR / "verses_full.json"
+CHAPTERS_OUTPUT_PATH = DATA_DIR / "chapters.json"
 DEFAULT_DB_PATH = ROOT_DIR / "kanhaai_dev.db"
 
 EN_AUTHOR_ID = 16  # Swami Sivananda (701/701)
@@ -56,8 +57,8 @@ _GU_SUMMARY_HINTS = (
     "મુખ્ય",
 )
 
-_LEADING_VERSE_MARKER = re.compile(r"^[।॥\s]*\d+\.\d+[।॥\s]*")
-_TRAILING_VERSE_MARKER = re.compile(r"[।॥\s]*\d+\.\d+[।॥\s]*$")
+_LEADING_VERSE_MARKER = re.compile(r"^[।॥\s]*\d+\.\d+(?:\s*[-–—]+\s*\d+\.\d+)?[।॥\s]*")
+_TRAILING_VERSE_MARKER = re.compile(r"[।॥\s]*\d+\.\d+(?:\s*[-–—]+\s*\d+\.\d+)?[।॥\s]*$")
 _INLINE_FOOTNOTE = re.compile(r"\s*\([^)]*टिप्पणी[^)]*\)")
 
 
@@ -164,6 +165,29 @@ def build_merged_verses() -> list[dict]:
     return merged
 
 
+def build_chapters() -> list[dict]:
+    chapters_path = RAW_GITA_DIR / "chapters.json"
+    if not chapters_path.exists():
+        return []
+    raw_chapters = json.loads(chapters_path.read_text(encoding="utf-8"))
+    chapters: list[dict] = []
+    for c in sorted(raw_chapters, key=lambda r: int(r["chapter_number"])):
+        chapters.append(
+            {
+                "chapter_number": int(c["chapter_number"]),
+                "name": _clean_text(c.get("name", "")),
+                "name_transliterated": _clean_text(c.get("name_transliterated", "")),
+                "name_meaning": _clean_text(c.get("name_meaning", "")),
+                "verses_count": int(c.get("verses_count", 0)),
+                "summary": {
+                    "en": _clean_text(c.get("chapter_summary", "")),
+                    "hi": _clean_text(c.get("chapter_summary_hindi", "")),
+                },
+            }
+        )
+    return chapters
+
+
 def upsert_into_sqlite(verses: list[dict], db_path: Path) -> None:
     conn = sqlite3.connect(str(db_path))
     try:
@@ -220,6 +244,11 @@ def main() -> None:
 
     verses = build_merged_verses()
     args.output.write_text(json.dumps(verses, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    chapters = build_chapters()
+    if chapters:
+        CHAPTERS_OUTPUT_PATH.write_text(json.dumps(chapters, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"Wrote {len(chapters)} chapters to {CHAPTERS_OUTPUT_PATH}")
 
     en_count = sum(1 for v in verses if "en" in v["translations"])
     hi_count = sum(1 for v in verses if "hi" in v["translations"])

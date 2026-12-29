@@ -124,6 +124,21 @@ def get_single_verse(chapter: int, verse: int, lang: Lang = "en") -> dict:
     raise HTTPException(status_code=404, detail="Verse not found")
 
 
+@router.get("/chapters")
+def list_chapters(lang: Lang = "en") -> list[dict]:
+    return [
+        {
+            "chapter_number": c["chapter_number"],
+            "name": c["name"],
+            "name_transliterated": c["name_transliterated"],
+            "name_meaning": c["name_meaning"],
+            "verses_count": c["verses_count"],
+            "summary": c.get("summary", {}).get(lang) or c.get("summary", {}).get("en", ""),
+        }
+        for c in store.get_chapters()
+    ]
+
+
 @router.get("/topics")
 def list_topics(lang: Lang = "en") -> list[dict]:
     return [

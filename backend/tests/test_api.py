@@ -33,6 +33,11 @@ def test_health_and_verses() -> None:
     assert len(en) >= 12
     assert en[0]["translation"] != hi[0]["translation"]
     assert gu[0]["translation"] != hi[0]["translation"]
+    chapters_en = client.get("/api/v1/chapters?lang=en").json()
+    chapters_hi = client.get("/api/v1/chapters?lang=hi").json()
+    assert len(chapters_en) == 18
+    assert sum(c["verses_count"] for c in chapters_en) == 701
+    assert chapters_en[0]["summary"] != chapters_hi[0]["summary"]
 
 
 def test_email_auth_forgot_reset_and_change_password() -> None:

@@ -206,6 +206,12 @@ class Store(AnalyticsMixin, UsersMixin):
             for r in rows
         ]
 
+    def get_chapters(self) -> list[dict]:
+        chapters_path = Path(settings.data_dir) / "chapters.json"
+        if not chapters_path.exists():
+            return []
+        return json.loads(chapters_path.read_text(encoding="utf-8"))
+
     def get_topics(self) -> list[dict]:
         with self._connect() as conn:
             rows = conn.execute("SELECT * FROM topics").fetchall()

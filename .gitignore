@@ -53,6 +53,9 @@ out/
 *.md
 !README.md
 
+# Local design artifacts (never push)
+design/
+
 # IDE & OS
 .vscode/
 .idea/

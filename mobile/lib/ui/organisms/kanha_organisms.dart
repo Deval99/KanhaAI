@@ -9,7 +9,7 @@ class VerseCard extends StatelessWidget {
   const VerseCard({
     super.key,
     required this.verse,
-    this.badgeLabel = 'Verified from DB',
+    this.badgeLabel = 'Verified',
     this.onFeedback,
   });
 
@@ -73,49 +73,50 @@ class KrishnaAdviceCard extends StatelessWidget {
     super.key,
     required this.advice,
     required this.oneStep,
-    this.isCached = false,
   });
 
   final String advice;
   final String oneStep;
-  final bool isCached;
 
   @override
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: VrajColors.surface,
         borderRadius: BorderRadius.circular(18),
-        border: const Border(
-          left: BorderSide(color: VrajColors.gold, width: 4),
-          top: BorderSide(color: VrajColors.border),
-          right: BorderSide(color: VrajColors.border),
-          bottom: BorderSide(color: VrajColors.border),
-        ),
+        border: Border.all(color: VrajColors.border),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(17),
+        child: IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Text(
-                '✦  From Kanha AI',
-                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: VrajColors.peacock),
+              Container(width: 4, color: VrajColors.gold),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text(
+                        '✦  From Kanha AI',
+                        style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: VrajColors.peacock),
+                      ),
+                      const SizedBox(height: 10),
+                      Text(advice, style: const TextStyle(fontSize: 14, color: VrajColors.ink, height: 1.55)),
+                      if (oneStep.isNotEmpty) ...[
+                        const SizedBox(height: 12),
+                        OneStepCallout(text: oneStep),
+                      ],
+                    ],
+                  ),
+                ),
               ),
-              if (isCached)
-                const Text('Cached · 0 credits', style: TextStyle(fontSize: 11, color: VrajColors.tulsi)),
             ],
           ),
-          const SizedBox(height: 10),
-          Text(advice, style: const TextStyle(fontSize: 14, color: VrajColors.ink, height: 1.55)),
-          if (oneStep.isNotEmpty) ...[
-            const SizedBox(height: 12),
-            OneStepCallout(text: oneStep),
-          ],
-        ],
+        ),
       ),
     );
   }

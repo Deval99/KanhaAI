@@ -43,7 +43,6 @@ class AdviceScreen extends StatelessWidget {
               KrishnaAdviceCard(
                 advice: result.advice,
                 oneStep: result.oneStep,
-                isCached: result.status == 'cached',
               ),
             if (result.message.isNotEmpty) ...[
               const SizedBox(height: 10),

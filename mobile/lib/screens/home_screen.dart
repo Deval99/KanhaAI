@@ -37,15 +37,33 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   final _controller = TextEditingController();
-  bool _loading = false;
+  bool _loadingForm = false;
+  String? _loadingTopicSlug;
 
-  Future<void> _submit(String text) async {
-    if (text.trim().length < 2) return;
-    setState(() => _loading = true);
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  Future<void> _submitForm() async {
+    final text = _controller.text.trim();
+    if (text.length < 2 || _loadingForm || _loadingTopicSlug != null) return;
+    setState(() => _loadingForm = true);
     try {
-      await widget.onAsk(text.trim());
+      await widget.onAsk(text);
     } finally {
-      if (mounted) setState(() => _loading = false);
+      if (mounted) setState(() => _loadingForm = false);
+    }
+  }
+
+  Future<void> _submitTopic(TopicItem topic) async {
+    if (_loadingForm || _loadingTopicSlug != null) return;
+    setState(() => _loadingTopicSlug = topic.slug);
+    try {
+      await widget.onAsk('Guide me on ${topic.title}');
+    } finally {
+      if (mounted) setState(() => _loadingTopicSlug = null);
     }
   }
 
@@ -57,7 +75,7 @@ class _HomeScreenState extends State<HomeScreen> {
         if (widget.onOpenAccount != null)
           IconButton(
             icon: const Icon(Icons.person_outline, color: VrajColors.peacock),
-            tooltip: 'Account',
+            tooltip: 'Profile Settings',
             onPressed: widget.onOpenAccount,
           ),
         Padding(
@@ -66,22 +84,8 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
       ],
       body: ListView(
-        padding: const EdgeInsets.only(bottom: 24),
+        padding: const EdgeInsets.only(top: 4, bottom: 24),
         children: [
-          Row(
-            children: ['en', 'hi', 'gu'].map((code) {
-              final active = widget.lang == code;
-              return Padding(
-                padding: const EdgeInsets.only(right: 8),
-                child: ChoiceChip(
-                  label: Text(code == 'en' ? 'EN' : code == 'hi' ? 'हि' : 'ગુ'),
-                  selected: active,
-                  onSelected: (_) => widget.onLangChange(code),
-                ),
-              );
-            }).toList(),
-          ),
-          const SizedBox(height: 14),
           if (widget.dailyVerse != null) ...[
             const Text('Verse of the Day', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: VrajColors.gold)),
             const SizedBox(height: 6),
@@ -108,21 +112,15 @@ class _HomeScreenState extends State<HomeScreen> {
                   const SizedBox(height: 8),
                   KanhaPrimaryButton(
                     label: 'Seek Guidance  ·  1 ✦',
-                    isLoading: _loading,
-                    onPressed: () => _submit(_controller.text),
+                    isLoading: _loadingForm,
+                    onPressed: _submitForm,
                   ),
                 ],
               ),
             ),
           ),
           const SizedBox(height: 18),
-          const Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text('Everyday Well-Being', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: VrajColors.ink)),
-              Text('No astrology', style: TextStyle(fontSize: 11, color: VrajColors.tulsi, fontWeight: FontWeight.w600)),
-            ],
-          ),
+          const Text('Everyday Well-Being', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: VrajColors.ink)),
           const SizedBox(height: 10),
           GridView.builder(
             shrinkWrap: true,
@@ -136,7 +134,11 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
             itemBuilder: (_, i) {
               final t = widget.topics[i];
-              return TopicPill(title: t.title, onTap: () => _submit('Guide me on ${t.title}'));
+              return TopicPill(
+                title: t.title,
+                isLoading: _loadingTopicSlug == t.slug,
+                onTap: () => _submitTopic(t),
+              );
             },
           ),
         ],

@@ -39,7 +39,7 @@ class KanhaPrimaryButton extends StatelessWidget {
 }
 
 class VerifiedBadge extends StatelessWidget {
-  const VerifiedBadge({super.key, this.label = 'Verified from DB'});
+  const VerifiedBadge({super.key, this.label = 'Verified'});
   final String label;
 
   @override

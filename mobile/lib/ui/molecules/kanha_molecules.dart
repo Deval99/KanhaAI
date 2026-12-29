@@ -44,26 +44,43 @@ class TopicPill extends StatelessWidget {
     super.key,
     required this.title,
     required this.onTap,
+    this.isLoading = false,
   });
 
   final String title;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
+  final bool isLoading;
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: onTap,
+      onTap: isLoading ? null : onTap,
       borderRadius: BorderRadius.circular(14),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
         decoration: BoxDecoration(
           color: VrajColors.surface,
           borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: VrajColors.border),
+          border: Border.all(
+            color: isLoading ? VrajColors.gold : VrajColors.border,
+          ),
         ),
         child: Row(
           children: [
-            const Text('✿  ', style: TextStyle(color: VrajColors.gold)),
+            if (isLoading)
+              const Padding(
+                padding: EdgeInsets.only(right: 8),
+                child: SizedBox(
+                  width: 14,
+                  height: 14,
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2,
+                    color: VrajColors.gold,
+                  ),
+                ),
+              )
+            else
+              const Text('✿  ', style: TextStyle(color: VrajColors.gold)),
             Expanded(
               child: Text(
                 title,

@@ -49,24 +49,36 @@ AppLanguageOption appLanguageByCode(String code) {
   );
 }
 
+Future<String?> showLanguagePickerSheet(
+  BuildContext context, {
+  required String selectedCode,
+}) {
+  return showModalBottomSheet<String>(
+    context: context,
+    backgroundColor: VrajColors.surface,
+    shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+    ),
+    builder: (_) => _LanguagePickerSheet(selectedCode: selectedCode),
+  );
+}
+
 class LanguagePickerButton extends StatelessWidget {
   const LanguagePickerButton({
     super.key,
     required this.selectedCode,
     required this.onChanged,
+    this.compact = false,
   });
 
   final String selectedCode;
   final ValueChanged<String> onChanged;
+  final bool compact;
 
   Future<void> _openSheet(BuildContext context) async {
-    final chosen = await showModalBottomSheet<String>(
-      context: context,
-      backgroundColor: VrajColors.surface,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-      ),
-      builder: (_) => _LanguagePickerSheet(selectedCode: selectedCode),
+    final chosen = await showLanguagePickerSheet(
+      context,
+      selectedCode: selectedCode,
     );
     if (chosen != null && chosen != selectedCode) {
       onChanged(chosen);
@@ -85,7 +97,7 @@ class LanguagePickerButton extends StatelessWidget {
         onTap: () => _openSheet(context),
         customBorder: const StadiumBorder(),
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
+          padding: EdgeInsets.symmetric(horizontal: compact ? 8 : 11, vertical: compact ? 6 : 7),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -94,16 +106,16 @@ class LanguagePickerButton extends StatelessWidget {
                 size: 16,
                 color: VrajColors.peacock,
               ),
-              const SizedBox(width: 6),
+              const SizedBox(width: 5),
               Text(
-                current.nativeName,
+                compact ? current.shortLabel : current.nativeName,
                 style: const TextStyle(
                   fontSize: 12.5,
                   fontWeight: FontWeight.w600,
                   color: VrajColors.ink,
                 ),
               ),
-              const SizedBox(width: 2),
+              const SizedBox(width: 1),
               const Icon(
                 Icons.keyboard_arrow_down_rounded,
                 size: 17,

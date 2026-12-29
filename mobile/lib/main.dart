@@ -27,6 +27,7 @@ class _KanhaAppState extends State<KanhaApp> {
   int _credits = 2;
   int _tab = 0;
   VerseItem? _daily;
+  List<ChapterItem> _chapters = [];
   List<TopicItem> _topics = [];
   List<VerseItem> _verses = [];
 
@@ -49,6 +50,7 @@ class _KanhaAppState extends State<KanhaApp> {
     final results = await Future.wait([
       _api.fetchCredits(),
       _api.fetchDaily(_lang),
+      _api.fetchChapters(_lang),
       _api.fetchTopics(_lang),
       _api.fetchVerses(_lang),
     ]);
@@ -56,8 +58,9 @@ class _KanhaAppState extends State<KanhaApp> {
     setState(() {
       _credits = results[0] as int;
       _daily = results[1] as VerseItem;
-      _topics = results[2] as List<TopicItem>;
-      _verses = results[3] as List<VerseItem>;
+      _chapters = results[2] as List<ChapterItem>;
+      _topics = results[3] as List<TopicItem>;
+      _verses = results[4] as List<VerseItem>;
     });
   }
 
@@ -82,6 +85,21 @@ class _KanhaAppState extends State<KanhaApp> {
       shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
       builder: (_) => AccountSheet(
         profile: profile,
+        currentLang: _lang,
+        onSaveProfile: (firstName, lastName) async {
+          final updated = UserProfile(
+            firstName: firstName,
+            lastName: lastName,
+            email: profile.email,
+          );
+          await _api.saveProfile(updated);
+          if (!mounted) return;
+          setState(() => _profile = updated);
+        },
+        onLangChange: (l) async {
+          setState(() => _lang = l);
+          await _loadData();
+        },
         onChangePassword: (curr, next) => _api.changePassword(currentPassword: curr, newPassword: next),
         onLogout: () async {
           await _api.logout();
@@ -196,7 +214,11 @@ class _KanhaAppState extends State<KanhaApp> {
                       onWatchAd: _showRewardSheet,
                       onOpenAccount: _showAccountSheet,
                     )
-                  : VersesScreen(verses: _verses),
+                  : VersesScreen(
+                      chapters: _chapters,
+                      verses: _verses,
+                      lang: _lang,
+                    ),
               bottomNavigationBar: NavigationBar(
                 selectedIndex: _tab,
                 onDestinationSelected: (i) => setState(() => _tab = i),

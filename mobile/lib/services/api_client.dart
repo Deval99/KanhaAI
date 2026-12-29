@@ -203,6 +203,13 @@ class KanhaApiClient {
     return VerseItem.fromJson(jsonDecode(res.body) as Map<String, dynamic>);
   }
 
+  Future<List<ChapterItem>> fetchChapters(String lang) async {
+    final res = await http.get(Uri.parse('$baseUrl/chapters?lang=$lang'));
+    if (res.statusCode != 200) return [];
+    final list = jsonDecode(res.body) as List<dynamic>;
+    return list.map((e) => ChapterItem.fromJson(e as Map<String, dynamic>)).toList();
+  }
+
   Future<List<TopicItem>> fetchTopics(String lang) async {
     final res = await http.get(Uri.parse('$baseUrl/topics?lang=$lang'));
     final list = jsonDecode(res.body) as List<dynamic>;

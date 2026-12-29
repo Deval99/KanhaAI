@@ -31,6 +31,33 @@ class VerseItem {
       );
 }
 
+class ChapterItem {
+  const ChapterItem({
+    required this.chapterNumber,
+    required this.name,
+    required this.nameTransliterated,
+    required this.nameMeaning,
+    required this.versesCount,
+    required this.summary,
+  });
+
+  final int chapterNumber;
+  final String name;
+  final String nameTransliterated;
+  final String nameMeaning;
+  final int versesCount;
+  final String summary;
+
+  factory ChapterItem.fromJson(Map<String, dynamic> j) => ChapterItem(
+        chapterNumber: j['chapter_number'] as int,
+        name: (j['name'] ?? '') as String,
+        nameTransliterated: (j['name_transliterated'] ?? '') as String,
+        nameMeaning: (j['name_meaning'] ?? '') as String,
+        versesCount: (j['verses_count'] ?? 0) as int,
+        summary: (j['summary'] ?? '') as String,
+      );
+}
+
 class TopicItem {
   const TopicItem({
     required this.slug,

@@ -11,43 +11,54 @@ class VerseCard extends StatelessWidget {
     required this.verse,
     this.badgeLabel = 'Verified',
     this.onFeedback,
+    this.onTap,
   });
 
   final VerseItem verse;
   final String badgeLabel;
   final ValueChanged<int>? onFeedback;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                VerseRefChip(reference: 'BG ${verse.chapter}.${verse.verse}'),
-                VerifiedBadge(label: badgeLabel),
-              ],
-            ),
-            const SizedBox(height: 12),
-            Text(
-              verse.sanskrit,
-              style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: VrajColors.ink, height: 1.5),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              verse.translation,
-              style: const TextStyle(fontSize: 13, color: VrajColors.muted, height: 1.5),
-            ),
-            if (onFeedback != null) ...[
-              const SizedBox(height: 12),
-              const Divider(color: VrajColors.border, height: 1),
-              const SizedBox(height: 8),
+    final content = Padding(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              VerseRefChip(reference: 'BG ${verse.chapter}.${verse.verse}'),
               Row(
+                mainAxisSize: MainAxisSize.min,
                 children: [
+                  VerifiedBadge(label: badgeLabel),
+                  if (onTap != null) ...[
+                    const SizedBox(width: 4),
+                    const Icon(Icons.chevron_right_rounded, size: 18, color: VrajColors.muted),
+                  ],
+                ],
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Text(
+            verse.sanskrit,
+            style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: VrajColors.ink, height: 1.5),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            verse.translation,
+            style: const TextStyle(fontSize: 13, color: VrajColors.muted, height: 1.5),
+          ),
+          if (onFeedback != null || onTap != null) ...[
+            const SizedBox(height: 12),
+            const Divider(color: VrajColors.border, height: 1),
+            const SizedBox(height: 6),
+            Row(
+              children: [
+                if (onFeedback != null) ...[
                   IconButton(
                     icon: const Icon(Icons.thumb_up_outlined, size: 18),
                     color: VrajColors.peacock,
@@ -59,11 +70,31 @@ class VerseCard extends StatelessWidget {
                     onPressed: () => onFeedback!(-1),
                   ),
                 ],
-              ),
-            ],
+                const Spacer(),
+                if (onTap != null)
+                  const Text(
+                    'Read in context',
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      color: VrajColors.peacock,
+                    ),
+                  ),
+              ],
+            ),
           ],
-        ),
+        ],
       ),
+    );
+
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      child: onTap != null
+          ? InkWell(
+              onTap: onTap,
+              child: content,
+            )
+          : content,
     );
   }
 }

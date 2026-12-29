@@ -4,6 +4,7 @@ import '../models/kanha_models.dart';
 import '../theme/vraj_theme.dart';
 import '../ui/organisms/kanha_organisms.dart';
 import '../ui/templates/vraj_scaffold.dart';
+import 'verse_reader_screen.dart';
 
 class AdviceScreen extends StatelessWidget {
   const AdviceScreen({
@@ -11,11 +12,30 @@ class AdviceScreen extends StatelessWidget {
     required this.question,
     required this.result,
     required this.onFeedback,
+    this.allVerses = const [],
+    this.chapterMap = const {},
   });
 
   final String question;
   final AskResult result;
   final ValueChanged<int> onFeedback;
+  final List<VerseItem> allVerses;
+  final Map<int, ChapterItem> chapterMap;
+
+  void _openVerse(BuildContext context, VerseItem verse) {
+    final source = allVerses.isNotEmpty ? allVerses : result.verses;
+    final idx = source.indexWhere((v) => v.id == verse.id);
+    if (idx == -1) return;
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => VerseReaderScreen(
+          allVerses: source,
+          initialIndex: idx,
+          chapterMap: chapterMap,
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -52,7 +72,11 @@ class AdviceScreen extends StatelessWidget {
             ...result.verses.map(
               (v) => Padding(
                 padding: const EdgeInsets.only(bottom: 10),
-                child: VerseCard(verse: v, onFeedback: onFeedback),
+                child: VerseCard(
+                  verse: v,
+                  onFeedback: onFeedback,
+                  onTap: () => _openVerse(context, v),
+                ),
               ),
             ),
             const SizedBox(height: 8),

@@ -139,8 +139,21 @@ class _KanhaAppState extends State<KanhaApp> {
               label: 'Watch short ad (Mock SSV)',
               onPressed: () async {
                 Navigator.pop(sheetCtx);
-                final updated = await _api.watchMockRewardedAd();
-                if (mounted) setState(() => _credits = updated);
+                try {
+                  final updated = await _api.watchMockRewardedAd();
+                  if (mounted) setState(() => _credits = updated);
+                } catch (e) {
+                  final msgCtx = _navKey.currentContext;
+                  if (msgCtx != null && msgCtx.mounted) {
+                    ScaffoldMessenger.of(msgCtx).showSnackBar(
+                      SnackBar(
+                        content: Text(e.toString()),
+                        behavior: SnackBarBehavior.floating,
+                        backgroundColor: VrajColors.lotus,
+                      ),
+                    );
+                  }
+                }
               },
             ),
           ],
@@ -160,6 +173,8 @@ class _KanhaAppState extends State<KanhaApp> {
             question: question,
             result: res,
             onFeedback: (r) => _api.sendFeedback(res.requestId, r),
+            allVerses: _verses,
+            chapterMap: {for (final ch in _chapters) ch.chapterNumber: ch},
           ),
         ),
       );

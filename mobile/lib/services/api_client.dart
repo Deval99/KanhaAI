@@ -241,13 +241,22 @@ class KanhaApiClient {
   Future<int> watchMockRewardedAd() async {
     await initSession();
     final startRes = await http.post(Uri.parse('$baseUrl/rewards/start'), headers: _headers);
+    if (startRes.statusCode != 200) {
+      throw ApiException(_extractError(startRes, 'Daily rewarded ad limit reached. Try again tomorrow.'));
+    }
     final sessionId = (jsonDecode(startRes.body) as Map<String, dynamic>)['reward_session_id'];
+    if (sessionId is! String || sessionId.isEmpty) {
+      throw ApiException('Could not start rewarded ad session.');
+    }
     await Future<void>.delayed(const Duration(seconds: 2));
     final doneRes = await http.post(
       Uri.parse('$baseUrl/rewards/dev-mock-complete'),
       headers: _headers,
       body: jsonEncode({'reward_session_id': sessionId}),
     );
+    if (doneRes.statusCode != 200) {
+      throw ApiException(_extractError(doneRes, 'Could not complete rewarded ad.'));
+    }
     final done = jsonDecode(doneRes.body) as Map<String, dynamic>;
     return (done['balance'] ?? 0) as int;
   }

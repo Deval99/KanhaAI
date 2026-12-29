@@ -37,6 +37,7 @@ class Settings:
     llm_api_key: str = os.getenv("LLM_API_KEY", "")
     llm_base_url: str = os.getenv("LLM_BASE_URL", "http://127.0.0.1:11434").rstrip("/")
     llm_timeout_seconds: float = float(os.getenv("LLM_TIMEOUT_SECONDS", "90.0"))
+    embed_model: str = os.getenv("EMBED_MODEL", "bge-m3")
 
     device_token_secret: str = os.getenv(
         "DEVICE_TOKEN_SECRET", "dev-only-secret-change-in-production"

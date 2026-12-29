@@ -6,7 +6,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from app.ai.advisor import generate_advice, verify_citations
 from app.config import settings
 from app.core.auth import require_wallet_id
-from app.core.guardrails import age_group_from_age, triage_question
+from app.core.guardrails import triage_question
 from app.db.store import normalize_query, query_hash, store
 from app.models import AskRequest, AskResponse, HydratedVerse
 from app.rag.retriever import retrieve_hybrid
@@ -107,9 +107,8 @@ async def ask_kanha(
         )
 
     try:
-        # Never pass first_name/last_name to the LLM; only coarse age group.
-        age_group = age_group_from_age(wallet.get("age"))
-        output, p_tok, c_tok = await generate_advice(body.question, retrieved, body.lang, body.mode, age_group)
+        # Never pass first_name, last_name, or email to the LLM.
+        output, p_tok, c_tok = await generate_advice(body.question, retrieved, body.lang, body.mode)
     except Exception as exc:
         store.refund_credit(wallet_id, req_id)
         raise HTTPException(status_code=502, detail=f"AI service temporarily unavailable: {exc}") from exc

@@ -1,4 +1,5 @@
 import os
+import sqlite3
 import tempfile
 from pathlib import Path
 
@@ -11,6 +12,7 @@ os.environ["ADMIN_API_KEY"] = "test-admin-key"
 
 from fastapi.testclient import TestClient  # noqa: E402
 
+from app.db.schema import seed_database  # noqa: E402
 from app.main import create_app  # noqa: E402
 
 client = TestClient(create_app())
@@ -28,9 +30,149 @@ def test_health_and_verses() -> None:
     en = client.get("/api/v1/verses?lang=en").json()
     hi = client.get("/api/v1/verses?lang=hi").json()
     gu = client.get("/api/v1/verses?lang=gu").json()
-    assert len(en) == 12
+    assert len(en) >= 12
     assert en[0]["translation"] != hi[0]["translation"]
     assert gu[0]["translation"] != hi[0]["translation"]
+
+
+def test_email_auth_forgot_reset_and_change_password() -> None:
+    reg = client.post(
+        "/api/v1/auth/register",
+        json={
+            "first_name": "Aarav",
+            "last_name": "Mehta",
+            "email": "Aarav@Example.com",
+            "password": "password123",
+        },
+    )
+    assert reg.status_code == 200
+    data = reg.json()
+    assert data["email"] == "aarav@example.com"
+    assert data["balance"] == 2
+    assert "age" not in data
+
+    # Duplicate email returns 409.
+    dup = client.post(
+        "/api/v1/auth/register",
+        json={
+            "first_name": "Aarav",
+            "last_name": "Two",
+            "email": "aarav@example.com",
+            "password": "password123",
+        },
+    )
+    assert dup.status_code == 409
+
+    # Wrong password rejected.
+    bad_login = client.post(
+        "/api/v1/auth/login",
+        json={"email": "aarav@example.com", "password": "wrongpassword"},
+    )
+    assert bad_login.status_code == 401
+
+    # Valid login succeeds.
+    login = client.post(
+        "/api/v1/auth/login",
+        json={"email": "aarav@example.com", "password": "password123"},
+    )
+    assert login.status_code == 200
+    headers = {"X-Device-Token": login.json()["device_token"]}
+
+    # Forgot password generates a single-use reset token in dev mode.
+    fp = client.post("/api/v1/auth/forgot-password", json={"email": "aarav@example.com"})
+    assert fp.status_code == 200
+    reset_token = fp.json()["reset_token"]
+    assert reset_token
+
+    # Reset password works and invalidates token.
+    rp = client.post(
+        "/api/v1/auth/reset-password",
+        json={
+            "email": "aarav@example.com",
+            "reset_token": reset_token,
+            "new_password": "newpassword456",
+        },
+    )
+    assert rp.status_code == 200
+
+    reused = client.post(
+        "/api/v1/auth/reset-password",
+        json={
+            "email": "aarav@example.com",
+            "reset_token": reset_token,
+            "new_password": "anotherpassword789",
+        },
+    )
+    assert reused.status_code == 400
+
+    # Old password fails; new password works.
+    assert (
+        client.post(
+            "/api/v1/auth/login",
+            json={"email": "aarav@example.com", "password": "password123"},
+        ).status_code
+        == 401
+    )
+    assert (
+        client.post(
+            "/api/v1/auth/login",
+            json={"email": "aarav@example.com", "password": "newpassword456"},
+        ).status_code
+        == 200
+    )
+
+    # Authenticated change-password works.
+    bad_chg = client.post(
+        "/api/v1/auth/change-password",
+        headers=headers,
+        json={"current_password": "wrong", "new_password": "finalpassword999"},
+    )
+    assert bad_chg.status_code == 401
+    ok_chg = client.post(
+        "/api/v1/auth/change-password",
+        headers=headers,
+        json={"current_password": "newpassword456", "new_password": "finalpassword999"},
+    )
+    assert ok_chg.status_code == 200
+    assert (
+        client.post(
+            "/api/v1/auth/login",
+            json={"email": "aarav@example.com", "password": "finalpassword999"},
+        ).status_code
+        == 200
+    )
+
+
+def test_wallets_migration_drops_age_and_adds_email_columns() -> None:
+    legacy_tmp = tempfile.NamedTemporaryFile(suffix=".db", delete=False)
+    legacy_tmp.close()
+    try:
+        conn = sqlite3.connect(legacy_tmp.name)
+        conn.execute(
+            """
+            CREATE TABLE wallets (
+                wallet_id TEXT PRIMARY KEY,
+                first_name TEXT,
+                last_name TEXT,
+                age INTEGER,
+                balance INTEGER NOT NULL DEFAULT 0,
+                daily_free_granted_date TEXT,
+                push_token TEXT,
+                updated_at TEXT NOT NULL
+            )
+            """
+        )
+        conn.execute(
+            "INSERT INTO wallets VALUES ('w_old', 'Meera', 'Shah', 24, 2, '2026-01-01', NULL, '2026-01-01T00:00:00Z')"
+        )
+        conn.commit()
+        seed_database(conn)
+        cols = {row[1] for row in conn.execute("PRAGMA table_info(wallets)").fetchall()}
+        conn.close()
+        assert "age" not in cols
+        assert {"auth_type", "email", "password_hash", "reset_token_hash", "reset_token_expires_at"}.issubset(cols)
+    finally:
+        Path(legacy_tmp.name).unlink(missing_ok=True)
 
 
 def test_profile_and_guardrails() -> None:
@@ -38,10 +180,17 @@ def test_profile_and_guardrails() -> None:
     prof = client.put(
         "/api/v1/profile",
         headers=headers,
-        json={"first_name": "Aarav", "last_name": "Mehta", "age": 21},
+        json={"first_name": "Aarav", "last_name": "Mehta", "email": "profile@example.com"},
     )
     assert prof.status_code == 200
     assert prof.json()["first_name"] == "Aarav"
+    assert prof.json()["email"] == "profile@example.com"
+    assert "age" not in prof.json()
+
+    fetched = client.get("/api/v1/profile", headers=headers)
+    assert fetched.status_code == 200
+    assert fetched.json()["email"] == "profile@example.com"
+    assert "age" not in fetched.json()
 
     crisis = client.post(
         "/api/v1/ask",

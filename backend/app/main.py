@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 
-from app.api.v1 import admin, ask, public, rewards
+from app.api.v1 import admin, ask, auth, public, rewards
 from app.config import settings
 
 
@@ -22,6 +22,7 @@ def create_app() -> FastAPI:
     )
 
     app.include_router(public.router, prefix="/api/v1", tags=["Public"])
+    app.include_router(auth.router, prefix="/api/v1", tags=["Auth"])
     app.include_router(ask.router, prefix="/api/v1", tags=["Ask"])
     app.include_router(rewards.router, prefix="/api/v1", tags=["Rewards"])
     app.include_router(admin.router, prefix="/api/v1", tags=["Admin"])

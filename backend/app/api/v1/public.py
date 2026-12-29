@@ -42,19 +42,22 @@ def get_profile(wallet_id: str = Depends(require_wallet_id)) -> dict:
         "wallet_id": w["wallet_id"],
         "first_name": w["first_name"] or "",
         "last_name": w["last_name"] or "",
-        "age": w["age"],
+        "email": w.get("email") or "",
         "balance": w["balance"],
     }
 
 
 @router.put("/profile")
 def update_profile(body: ProfileUpdate, wallet_id: str = Depends(require_wallet_id)) -> dict:
-    w = store.update_profile(wallet_id, body.first_name, body.last_name, body.age)
+    try:
+        w = store.update_profile(wallet_id, body.first_name, body.last_name, body.email)
+    except ValueError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
     return {
         "wallet_id": w["wallet_id"],
-        "first_name": w["first_name"],
-        "last_name": w["last_name"],
-        "age": w["age"],
+        "first_name": w["first_name"] or "",
+        "last_name": w["last_name"] or "",
+        "email": w.get("email") or "",
         "balance": w["balance"],
     }
 

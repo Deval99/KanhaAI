@@ -25,7 +25,7 @@ SQLite (local prototype)  ──►  Postgres + pgvector + Redis (docker-compose
 
 ## Key Features Implemented
 - **Multilingual v1:** English (`en`), Hindi (`hi`), and Gujarati (`gu`) across UI, sample verses, topics, guardrails, and replies.
-- **Minimal Profile:** `first_name`, `last_name`, `age` (names are **never** sent to the LLM or stored in cache).
+- **Simple Auth & Minimal Profile:** `first_name`, `last_name`, `email`, and `password` (no age requirement, no email verification in v1; includes forgot password, reset password, and change password). Names and emails are **never** sent to the LLM or stored in cache.
 - **BG-Only Guardrails:**
   - *Crisis / self-harm* → compassionate response + **Tele-MANAS (`14416` / `1-800-891-4416`)**, ₹0.
   - *Controversial / malicious / astrology / off-topic* → *"This question is against policy. Kanha AI only offers calm life guidance rooted in the Bhagavad Gita."* (₹0, 0 credits spent).

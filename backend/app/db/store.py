@@ -9,6 +9,7 @@ from pathlib import Path
 from app.config import settings
 from app.db.analytics import AnalyticsMixin
 from app.db.schema import now_iso, seed_database, today_ist
+from app.db.users import UsersMixin
 
 
 def normalize_query(text: str) -> str:
@@ -19,7 +20,7 @@ def query_hash(normalized: str, lang: str, mode: str) -> str:
     return hashlib.sha256(f"{normalized}|{lang}|{mode}".encode("utf-8")).hexdigest()
 
 
-class Store(AnalyticsMixin):
+class Store(AnalyticsMixin, UsersMixin):
     def __init__(self, db_path: str | None = None) -> None:
         self.db_path = db_path or settings.database_path
         self._lock = threading.Lock()
@@ -80,16 +81,6 @@ class Store(AnalyticsMixin):
                 row = conn.execute("SELECT * FROM wallets WHERE wallet_id=?", (wallet_id,)).fetchone()
             conn.commit()
             return dict(row)
-
-    def update_profile(self, wallet_id: str, first_name: str, last_name: str, age: int) -> dict:
-        self.ensure_wallet(wallet_id)
-        with self._lock, self._connect() as conn:
-            conn.execute(
-                "UPDATE wallets SET first_name=?, last_name=?, age=?, updated_at=? WHERE wallet_id=?",
-                (first_name.strip(), last_name.strip(), age, now_iso(), wallet_id),
-            )
-            conn.commit()
-            return dict(conn.execute("SELECT * FROM wallets WHERE wallet_id=?", (wallet_id,)).fetchone())
 
     def set_push_token(self, wallet_id: str, token: str) -> None:
         self.ensure_wallet(wallet_id)

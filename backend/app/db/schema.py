@@ -52,9 +52,13 @@ CREATE TABLE IF NOT EXISTS app_config (
 
 CREATE TABLE IF NOT EXISTS wallets (
     wallet_id TEXT PRIMARY KEY,
+    auth_type TEXT NOT NULL DEFAULT 'email',
     first_name TEXT,
     last_name TEXT,
-    age INTEGER,
+    email TEXT UNIQUE,
+    password_hash TEXT,
+    reset_token_hash TEXT,
+    reset_token_expires_at TEXT,
     balance INTEGER NOT NULL DEFAULT 0,
     daily_free_granted_date TEXT,
     push_token TEXT,
@@ -129,10 +133,32 @@ CREATE TABLE IF NOT EXISTS notifications_log (
 """
 
 
+def _migrate_wallets_table(conn: sqlite3.Connection) -> None:
+    cols = {row[1] for row in conn.execute("PRAGMA table_info(wallets)").fetchall()}
+    additions = {
+        "auth_type": "TEXT NOT NULL DEFAULT 'email'",
+        "email": "TEXT",
+        "password_hash": "TEXT",
+        "reset_token_hash": "TEXT",
+        "reset_token_expires_at": "TEXT",
+    }
+    for col, spec in additions.items():
+        if col not in cols:
+            conn.execute(f"ALTER TABLE wallets ADD COLUMN {col} {spec}")
+    if "age" in cols:
+        conn.execute("ALTER TABLE wallets DROP COLUMN age")
+    conn.execute(
+        "CREATE UNIQUE INDEX IF NOT EXISTS idx_wallets_email ON wallets(email) WHERE email IS NOT NULL"
+    )
+
+
 def seed_database(conn: sqlite3.Connection) -> None:
     conn.executescript(SCHEMA_SQL)
+    _migrate_wallets_table(conn)
 
-    verses_path = Path(settings.data_dir) / "verses_sample.json"
+    full_verses_path = Path(settings.data_dir) / "verses_full.json"
+    sample_verses_path = Path(settings.data_dir) / "verses_sample.json"
+    verses_path = full_verses_path if full_verses_path.exists() else sample_verses_path
     if verses_path.exists():
         verses = json.loads(verses_path.read_text(encoding="utf-8"))
         for v in verses:
@@ -151,13 +177,17 @@ def seed_database(conn: sqlite3.Connection) -> None:
                     json.dumps(v["life_situations"], ensure_ascii=False),
                 ),
             )
+            sources = v.get("sources", {})
             for lang, text in v["translations"].items():
+                lang_src = sources.get(lang, {})
+                source_name = lang_src.get("source_name", v["source_name"])
+                license_name = lang_src.get("license", v["license"])
                 conn.execute(
                     """
                     INSERT OR IGNORE INTO verse_translations (verse_id, lang, translation, source_name, license)
                     VALUES (?, ?, ?, ?, ?)
                     """,
-                    (v["id"], lang, text, v["source_name"], v["license"]),
+                    (v["id"], lang, text, source_name, license_name),
                 )
 
     topics_path = Path(settings.data_dir) / "topics_sample.json"

@@ -58,7 +58,6 @@ async def generate_advice(
     retrieved: list[dict],
     lang: Lang,
     mode: AskMode,
-    age_group: str,
 ) -> tuple[AdvisorOutput, int, int]:
     if settings.llm_provider == "mock" or not settings.llm_api_key:
         return _mock_generate(retrieved, lang)
@@ -69,7 +68,6 @@ async def generate_advice(
     )
     user_prompt = (
         f"Reply in: {_LANG_NAMES[lang]}\n"
-        f"Audience stage: {age_group}\n"
         f"Retrieved verses:\n{context}\n\n"
         f"User question:\n\"\"\"{question}\"\"\""
     )

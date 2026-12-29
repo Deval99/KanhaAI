@@ -60,13 +60,3 @@ def triage_question(question: str, lang: Lang) -> TriageResult:
             message=POLICY_REFUSAL_MESSAGES[lang],
         )
     return TriageResult(category="allow")
-
-
-def age_group_from_age(age: int | None) -> str:
-    if age is None:
-        return "general"
-    if age < 18:
-        return "teen"
-    if age <= 28:
-        return "young_adult"
-    return "adult"

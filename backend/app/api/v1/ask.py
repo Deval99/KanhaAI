@@ -118,6 +118,7 @@ async def ask_kanha(
     new_balance = store.ensure_wallet(wallet_id)["balance"]
     latency = int((time.perf_counter() - started) * 1000)
 
+    cost_inr = 0.0 if settings.llm_provider.lower() in {"mock", "ollama"} else settings.estimated_cost_per_call_inr
     store.log_usage(
         req_id,
         wallet_id,
@@ -125,7 +126,7 @@ async def ask_kanha(
         body.lang,
         prompt_tokens=p_tok,
         completion_tokens=c_tok,
-        cost_inr=settings.estimated_cost_per_call_inr,
+        cost_inr=cost_inr,
         latency_ms=latency,
         topic_slug=output.topic_slug,
     )

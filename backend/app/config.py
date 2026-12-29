@@ -3,6 +3,26 @@ from dataclasses import dataclass
 from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parents[2]
+BACKEND_DIR = Path(__file__).resolve().parents[1]
+
+
+def _load_dotenv(path: Path) -> None:
+    """Minimal zero-dependency .env loader (does not overwrite explicit env vars)."""
+    if not path.exists():
+        return
+    for raw_line in path.read_text(encoding="utf-8").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        key = key.strip()
+        value = value.strip().strip('"').strip("'")
+        if key:
+            os.environ.setdefault(key, value)
+
+
+_load_dotenv(BACKEND_DIR / ".env")
+_load_dotenv(ROOT_DIR / ".env")
 
 
 @dataclass(frozen=True)
@@ -15,6 +35,8 @@ class Settings:
     llm_provider: str = os.getenv("LLM_PROVIDER", "mock")
     llm_model: str = os.getenv("LLM_MODEL", "gemini-2.5-flash-lite")
     llm_api_key: str = os.getenv("LLM_API_KEY", "")
+    llm_base_url: str = os.getenv("LLM_BASE_URL", "http://127.0.0.1:11434").rstrip("/")
+    llm_timeout_seconds: float = float(os.getenv("LLM_TIMEOUT_SECONDS", "90.0"))
 
     device_token_secret: str = os.getenv(
         "DEVICE_TOKEN_SECRET", "dev-only-secret-change-in-production"

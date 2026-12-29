@@ -49,7 +49,8 @@ def _mock_generate(retrieved: list[dict], lang: Lang) -> tuple[AdvisorOutput, in
 
 
 def _extract_json(text: str) -> dict:
-    cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip())
+    cleaned = re.sub(r"<think>.*?</think>", "", text, flags=re.DOTALL).strip()
+    cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", cleaned).strip()
     return json.loads(cleaned)
 
 
@@ -59,10 +60,11 @@ async def generate_advice(
     lang: Lang,
     mode: AskMode,
 ) -> tuple[AdvisorOutput, int, int]:
-    if settings.llm_provider == "mock" or not settings.llm_api_key:
+    provider = settings.llm_provider.lower()
+    if provider == "mock" or (provider in {"gemini", "openai"} and not settings.llm_api_key):
         return _mock_generate(retrieved, lang)
 
-    max_tokens = 380 if mode == "deep" else 190
+    max_tokens = 420 if mode == "deep" else 260
     context = "\n".join(
         f"[{v['id']}] {v['translations'].get('en', '')}" for v in retrieved
     )
@@ -72,7 +74,28 @@ async def generate_advice(
         f"User question:\n\"\"\"{question}\"\"\""
     )
 
-    if settings.llm_provider == "gemini":
+    if provider == "ollama":
+        url = f"{settings.llm_base_url}/api/chat"
+        payload = {
+            "model": settings.llm_model,
+            "stream": False,
+            "think": False,
+            "format": "json",
+            "options": {"num_predict": max_tokens, "temperature": 0.4},
+            "messages": [
+                {"role": "system", "content": _SYSTEM_PROMPT},
+                {"role": "user", "content": user_prompt},
+            ],
+        }
+        async with httpx.AsyncClient(timeout=settings.llm_timeout_seconds) as client:
+            res = await client.post(url, json=payload)
+            res.raise_for_status()
+            data = res.json()
+        raw_text = data.get("message", {}).get("content", "")
+        parsed = AdvisorOutput(**_extract_json(raw_text))
+        return parsed, int(data.get("prompt_eval_count", 0)), int(data.get("eval_count", 0))
+
+    if provider == "gemini":
         url = (
             f"https://generativelanguage.googleapis.com/v1beta/models/"
             f"{settings.llm_model}:generateContent?key={settings.llm_api_key}"
@@ -94,7 +117,7 @@ async def generate_advice(
         parsed = AdvisorOutput(**_extract_json(raw_text))
         return parsed, int(usage.get("promptTokenCount", 0)), int(usage.get("candidatesTokenCount", 0))
 
-    if settings.llm_provider == "openai":
+    if provider == "openai":
         payload = {
             "model": settings.llm_model,
             "max_tokens": max_tokens,

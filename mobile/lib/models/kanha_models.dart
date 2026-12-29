@@ -94,10 +94,52 @@ class UserProfile {
   const UserProfile({
     required this.firstName,
     required this.lastName,
-    required this.age,
+    required this.email,
   });
 
   final String firstName;
   final String lastName;
-  final int age;
+  final String email;
+
+  factory UserProfile.fromJson(Map<String, dynamic> j) => UserProfile(
+        firstName: (j['first_name'] ?? '') as String,
+        lastName: (j['last_name'] ?? '') as String,
+        email: (j['email'] ?? '') as String,
+      );
+}
+
+class AuthResult {
+  const AuthResult({
+    required this.deviceToken,
+    required this.walletId,
+    required this.profile,
+    required this.balance,
+  });
+
+  final String deviceToken;
+  final String walletId;
+  final UserProfile profile;
+  final int balance;
+
+  factory AuthResult.fromJson(Map<String, dynamic> j) => AuthResult(
+        deviceToken: j['device_token'] as String,
+        walletId: j['wallet_id'] as String,
+        profile: UserProfile.fromJson(j),
+        balance: (j['balance'] ?? 0) as int,
+      );
+}
+
+class ForgotPasswordResult {
+  const ForgotPasswordResult({
+    required this.message,
+    this.resetToken,
+  });
+
+  final String message;
+  final String? resetToken;
+
+  factory ForgotPasswordResult.fromJson(Map<String, dynamic> j) => ForgotPasswordResult(
+        message: (j['message'] ?? '') as String,
+        resetToken: j['reset_token'] as String?,
+      );
 }

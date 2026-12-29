@@ -10,8 +10,16 @@ class InsufficientCreditsException implements Exception {
   final String message;
 }
 
+class ApiException implements Exception {
+  ApiException(this.message);
+  final String message;
+
+  @override
+  String toString() => message;
+}
+
 class KanhaApiClient {
-  KanhaApiClient({this.baseUrl = 'http://10.0.2.2:8000/api/v1'});
+  KanhaApiClient({this.baseUrl = 'http://192.168.1.4:8000/api/v1'});
 
   // 10.0.2.2 points to host localhost from Android Emulator; override for real devices.
   final String baseUrl;
@@ -22,14 +30,149 @@ class KanhaApiClient {
         if (_deviceToken != null) 'X-Device-Token': _deviceToken!,
       };
 
+  String _extractError(http.Response res, String fallback) {
+    try {
+      final decoded = jsonDecode(res.body);
+      if (decoded is Map<String, dynamic>) {
+        final detail = decoded['detail'];
+        if (detail is String && detail.isNotEmpty) return detail;
+        if (detail is List && detail.isNotEmpty) {
+          final first = detail.first;
+          if (first is Map<String, dynamic> && first['msg'] is String) {
+            return first['msg'] as String;
+          }
+        }
+      }
+    } catch (_) {}
+    return fallback;
+  }
+
+  Future<void> _persistToken(String token) async {
+    _deviceToken = token;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('device_token', token);
+  }
+
   Future<void> initSession() async {
     final prefs = await SharedPreferences.getInstance();
     _deviceToken = prefs.getString('device_token');
     if (_deviceToken != null) return;
     final res = await http.post(Uri.parse('$baseUrl/session/init'));
     final data = jsonDecode(res.body) as Map<String, dynamic>;
-    _deviceToken = data['device_token'] as String;
-    await prefs.setString('device_token', _deviceToken!);
+    await _persistToken(data['device_token'] as String);
+  }
+
+  Future<UserProfile?> restoreSession() async {
+    final prefs = await SharedPreferences.getInstance();
+    final saved = prefs.getString('device_token');
+    if (saved == null || saved.isEmpty) return null;
+    _deviceToken = saved;
+    final res = await http.get(Uri.parse('$baseUrl/profile'), headers: _headers);
+    if (res.statusCode != 200) return null;
+    return UserProfile.fromJson(jsonDecode(res.body) as Map<String, dynamic>);
+  }
+
+  Future<AuthResult> register({
+    required String firstName,
+    required String lastName,
+    required String email,
+    required String password,
+  }) async {
+    final res = await http.post(
+      Uri.parse('$baseUrl/auth/register'),
+      headers: const {'Content-Type': 'application/json'},
+      body: jsonEncode({
+        'first_name': firstName.trim(),
+        'last_name': lastName.trim(),
+        'email': email.trim(),
+        'password': password,
+      }),
+    );
+    if (res.statusCode != 200) {
+      throw ApiException(_extractError(res, 'Could not create account.'));
+    }
+    final result = AuthResult.fromJson(jsonDecode(res.body) as Map<String, dynamic>);
+    await _persistToken(result.deviceToken);
+    return result;
+  }
+
+  Future<AuthResult> login({
+    required String email,
+    required String password,
+  }) async {
+    final res = await http.post(
+      Uri.parse('$baseUrl/auth/login'),
+      headers: const {'Content-Type': 'application/json'},
+      body: jsonEncode({
+        'email': email.trim(),
+        'password': password,
+      }),
+    );
+    if (res.statusCode != 200) {
+      throw ApiException(_extractError(res, 'Invalid email or password.'));
+    }
+    final result = AuthResult.fromJson(jsonDecode(res.body) as Map<String, dynamic>);
+    await _persistToken(result.deviceToken);
+    return result;
+  }
+
+  Future<ForgotPasswordResult> forgotPassword(String email) async {
+    final res = await http.post(
+      Uri.parse('$baseUrl/auth/forgot-password'),
+      headers: const {'Content-Type': 'application/json'},
+      body: jsonEncode({'email': email.trim()}),
+    );
+    if (res.statusCode != 200) {
+      throw ApiException(_extractError(res, 'Could not start password reset.'));
+    }
+    return ForgotPasswordResult.fromJson(jsonDecode(res.body) as Map<String, dynamic>);
+  }
+
+  Future<String> resetPassword({
+    required String email,
+    required String resetToken,
+    required String newPassword,
+  }) async {
+    final res = await http.post(
+      Uri.parse('$baseUrl/auth/reset-password'),
+      headers: const {'Content-Type': 'application/json'},
+      body: jsonEncode({
+        'email': email.trim(),
+        'reset_token': resetToken.trim(),
+        'new_password': newPassword,
+      }),
+    );
+    if (res.statusCode != 200) {
+      throw ApiException(_extractError(res, 'Invalid or expired reset token.'));
+    }
+    final data = jsonDecode(res.body) as Map<String, dynamic>;
+    return (data['message'] ?? 'Password updated.') as String;
+  }
+
+  Future<String> changePassword({
+    required String currentPassword,
+    required String newPassword,
+  }) async {
+    await initSession();
+    final res = await http.post(
+      Uri.parse('$baseUrl/auth/change-password'),
+      headers: _headers,
+      body: jsonEncode({
+        'current_password': currentPassword,
+        'new_password': newPassword,
+      }),
+    );
+    if (res.statusCode != 200) {
+      throw ApiException(_extractError(res, 'Could not update password.'));
+    }
+    final data = jsonDecode(res.body) as Map<String, dynamic>;
+    return (data['message'] ?? 'Password changed.') as String;
+  }
+
+  Future<void> logout() async {
+    _deviceToken = null;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove('device_token');
   }
 
   Future<void> saveProfile(UserProfile profile) async {
@@ -40,10 +183,12 @@ class KanhaApiClient {
       body: jsonEncode({
         'first_name': profile.firstName,
         'last_name': profile.lastName,
-        'age': profile.age,
+        'email': profile.email,
       }),
     );
-    if (res.statusCode != 200) throw Exception('Failed to save profile');
+    if (res.statusCode != 200) {
+      throw ApiException(_extractError(res, 'Failed to save profile'));
+    }
   }
 
   Future<int> fetchCredits() async {

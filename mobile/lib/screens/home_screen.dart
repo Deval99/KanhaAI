@@ -18,6 +18,7 @@ class HomeScreen extends StatefulWidget {
     required this.onAsk,
     required this.onLangChange,
     required this.onWatchAd,
+    this.onOpenAccount,
   });
 
   final String firstName;
@@ -28,6 +29,7 @@ class HomeScreen extends StatefulWidget {
   final Future<void> Function(String question) onAsk;
   final ValueChanged<String> onLangChange;
   final Future<void> Function() onWatchAd;
+  final VoidCallback? onOpenAccount;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -52,6 +54,12 @@ class _HomeScreenState extends State<HomeScreen> {
     return VrajScaffold(
       title: 'Namaste, ${widget.firstName}',
       actions: [
+        if (widget.onOpenAccount != null)
+          IconButton(
+            icon: const Icon(Icons.person_outline, color: VrajColors.peacock),
+            tooltip: 'Account',
+            onPressed: widget.onOpenAccount,
+          ),
         Padding(
           padding: const EdgeInsets.only(right: 16),
           child: WisdomCreditPill(credits: widget.credits, onTap: widget.onWatchAd),

@@ -8,6 +8,7 @@ import 'screens/verses_screen.dart';
 import 'services/api_client.dart';
 import 'theme/vraj_theme.dart';
 import 'ui/atoms/kanha_atoms.dart';
+import 'ui/organisms/account_sheet.dart';
 
 void main() => runApp(const KanhaApp());
 
@@ -29,6 +30,21 @@ class _KanhaAppState extends State<KanhaApp> {
   List<TopicItem> _topics = [];
   List<VerseItem> _verses = [];
 
+  @override
+  void initState() {
+    super.initState();
+    _restoreIfSignedIn();
+  }
+
+  Future<void> _restoreIfSignedIn() async {
+    try {
+      final restored = await _api.restoreSession();
+      if (!mounted || restored == null || restored.email.isEmpty) return;
+      setState(() => _profile = restored);
+      await _loadData();
+    } catch (_) {}
+  }
+
   Future<void> _loadData() async {
     final results = await Future.wait([
       _api.fetchCredits(),
@@ -43,6 +59,40 @@ class _KanhaAppState extends State<KanhaApp> {
       _topics = results[2] as List<TopicItem>;
       _verses = results[3] as List<VerseItem>;
     });
+  }
+
+  Future<void> _applyAuth(AuthResult result, String lang) async {
+    setState(() {
+      _profile = result.profile;
+      _credits = result.balance;
+      _lang = lang;
+      _tab = 0;
+    });
+    await _loadData();
+  }
+
+  void _showAccountSheet() {
+    final ctx = _navKey.currentContext;
+    final profile = _profile;
+    if (ctx == null || profile == null) return;
+    showModalBottomSheet<void>(
+      context: ctx,
+      isScrollControlled: true,
+      backgroundColor: VrajColors.surface,
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
+      builder: (_) => AccountSheet(
+        profile: profile,
+        onChangePassword: (curr, next) => _api.changePassword(currentPassword: curr, newPassword: next),
+        onLogout: () async {
+          await _api.logout();
+          if (!mounted) return;
+          setState(() {
+            _profile = null;
+            _tab = 0;
+          });
+        },
+      ),
+    );
   }
 
   Future<void> _showRewardSheet() async {
@@ -110,14 +160,25 @@ class _KanhaAppState extends State<KanhaApp> {
       home: _profile == null
           ? OnboardingScreen(
               initialLang: _lang,
-              onComplete: (p, lang) async {
-                await _api.saveProfile(p);
-                setState(() {
-                  _profile = p;
-                  _lang = lang;
-                });
-                await _loadData();
+              onRegister: (first, last, email, password, lang) async {
+                final res = await _api.register(
+                  firstName: first,
+                  lastName: last,
+                  email: email,
+                  password: password,
+                );
+                await _applyAuth(res, lang);
               },
+              onLogin: (email, password, lang) async {
+                final res = await _api.login(email: email, password: password);
+                await _applyAuth(res, lang);
+              },
+              onForgotPassword: (email) => _api.forgotPassword(email),
+              onResetPassword: (email, token, newPassword) => _api.resetPassword(
+                email: email,
+                resetToken: token,
+                newPassword: newPassword,
+              ),
             )
           : Scaffold(
               body: _tab == 0
@@ -133,6 +194,7 @@ class _KanhaAppState extends State<KanhaApp> {
                         await _loadData();
                       },
                       onWatchAd: _showRewardSheet,
+                      onOpenAccount: _showAccountSheet,
                     )
                   : VersesScreen(verses: _verses),
               bottomNavigationBar: NavigationBar(

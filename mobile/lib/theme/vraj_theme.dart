@@ -33,7 +33,7 @@ ThemeData buildVrajTheme() {
       elevation: 0,
       centerTitle: false,
     ),
-    cardTheme: CardTheme(
+    cardTheme: CardThemeData(
       color: VrajColors.surface,
       elevation: 0,
       shape: RoundedRectangleBorder(

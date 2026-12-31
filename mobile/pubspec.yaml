@@ -11,6 +11,7 @@ dependencies:
     sdk: flutter
   http: ^1.2.2
   shared_preferences: ^2.3.2
+  speech_to_text: ^7.0.0
 
 # Enable in v1.4 when ready for live Android AdMob SSV + Firebase FCM:
 #   google_mobile_ads: ^5.1.0

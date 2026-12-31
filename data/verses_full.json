@@ -1791,7 +1791,7 @@
     "translations": {
       "en": "Just as the embodied soul passes through childhood, youth, and old age in this body, so too does it pass into another body; the steadfast one does not grieve over this.",
       "hi": "देहधारीके इस मनुष्यशरीरमें जैसे बालकपन, जवानी और वृद्धावस्था होती है, ऐसे ही देहान्तरकी प्राप्ति होती है। उस विषयमें धीर मनुष्य मोहित नहीं होता।",
-      "gu": "જેમ આ શરીરમાં બાળપણ, યુવાની અને ઘડપણ સ્વાભાવિક રીતે આવે છે, તેમ પરિવર્તન પણ સહજ છે. ધીર વ્યક્તિ તેનાથી વિચલિત થતી નથી."
+      "gu": "આ શ્લોક સમજાવે છે કે આત્મા શરીર દ્વારા બાળપણ, યુવાની અને વૃદ્ધાવસ્થા જેવા તબક્કાઓનો અનુભવ કરે છે. અંતે આત્મા એક શરીર છોડીને બીજું શરીર ધારણ કરે છે, જે જન્મ-મરણના ચક્રને દર્શાવે છે. શરીર નાશવંત છે, પરંતુ આત્મા સતત યાત્રા કરતો રહે છે."
     },
     "sources": {
       "en": {
@@ -1803,8 +1803,8 @@
         "license": "Unlicense (repo); verify original author rights before commercial launch"
       },
       "gu": {
-        "source_name": "Original plain-language paraphrase for prototype (replace with verified open-licensed dataset in v1.1)",
-        "license": "Prototype-Paraphrase"
+        "source_name": "JDhruv14/Bhagavad-Gita-QA (Gujarati explanation excerpt)",
+        "license": "MIT"
       }
     },
     "source_name": "gita/gita — Swami Sivananda",
@@ -1833,7 +1833,7 @@
     "translations": {
       "en": "The contact of the senses with the objects, O son of Kunti, which causes heat and cold, pleasure and pain, has a beginning and an end; they are impermanent; endure them bravely, O Arjuna.",
       "hi": "हे कुन्तीनन्दन! इन्द्रियोंके जो विषय (जड पदार्थ) हैं, वो तो शीत (अनुकूलता) और उष्ण (प्रतिकूलता) - के द्वारा सुख और दुःख देनेवाले हैं तथा आने-जानेवाले और अनित्य हैं। हे भरतवंशोद्भव अर्जुन! उनको तुम सहन करो।",
-      "gu": "સુખ અને દુઃખ ઠંડી અને ગરમીની જેમ આવે છે અને જાય છે. તે અસ્થાયી છે, તેથી ધીરજથી તેમને પસાર થવા દો."
+      "gu": "‘ભારત’ શબ્દ અહીં અર્જુનને સંબોધવા માટે વપરાયો છે. તેનો અર્થ છે “ભારત વંશનો વંશજ” અથવા “ભારત દેશનો મહાન યોધ્ધા.” કૃષ્ણ અર્જુનને આ નામથી સંબોધીને તેને તેના વંશની મહિમા અને કર્તવ્યનું સ્મરણ કરાવે છે, જેથી તે ધૈર્યપૂર્વક પોતાના કર્તવ્યનું પાલન કરે."
     },
     "sources": {
       "en": {
@@ -1845,8 +1845,8 @@
         "license": "Unlicense (repo); verify original author rights before commercial launch"
       },
       "gu": {
-        "source_name": "Original plain-language paraphrase for prototype",
-        "license": "Prototype-Paraphrase"
+        "source_name": "JDhruv14/Bhagavad-Gita-QA (Gujarati explanation excerpt)",
+        "license": "MIT"
       }
     },
     "source_name": "gita/gita — Swami Sivananda",
@@ -2834,7 +2834,7 @@
     "translations": {
       "en": "Your right is only to work, but not to its results; do not let the results of action be your motive, nor let your attachment be to inaction.",
       "hi": "कर्तव्य-कर्म करनेमें ही तेरा अधिकार है, फलोंमें कभी नहीं। अतः तू कर्मफलका हेतु भी मत बन और तेरी अकर्मण्यतामें भी आसक्ति न हो।",
-      "gu": "તમારો અધિકાર ફક્ત સાચા પ્રયત્ન પર છે, પરિણામની ચિંતા પર નહીં. પરિણામથી ડરીને કર્મ કરવાનું છોડો નહીં."
+      "gu": "'મા ફલેષુ કદાચન'નો અર્થ છે કે ક્યારેય કર્મના ફળની ઇચ્છા રાખવી નહિ. તેનો ઉદેશ્ય એ છે કે આપણે ફક્ત પોતાના કર્મ પર એકાગ્ર રહીએ અને પરિણામની આશા રાખીએ નહીં, કેમ કે પરિણામ આપણા હાથમાં નથી."
     },
     "sources": {
       "en": {
@@ -2846,8 +2846,8 @@
         "license": "Unlicense (repo); verify original author rights before commercial launch"
       },
       "gu": {
-        "source_name": "Original plain-language paraphrase for prototype",
-        "license": "Prototype-Paraphrase"
+        "source_name": "JDhruv14/Bhagavad-Gita-QA (Gujarati explanation excerpt)",
+        "license": "MIT"
       }
     },
     "source_name": "gita/gita — Swami Sivananda",
@@ -2875,7 +2875,7 @@
     "translations": {
       "en": "Perform action, O Arjuna, being steadfast in Yoga, abandoning attachment and balanced in success and failure; evenness of mind is called Yoga.",
       "hi": "हे धनञ्जय ! तू आसक्तिका त्याग करके सिद्धि-असिद्धिमें सम होकर योगमें स्थित हुआ कर्मोंको कर; क्योंकि समत्व ही योग कहा जाता है।",
-      "gu": "જીત અને હારની અતિશય ચિંતા છોડીને સ્થિર મનથી તમારું કાર્ય કરો. મનનું આ સમત્વ જ યોગ છે."
+      "gu": "'સંગં ત્યક્ત્વા' નો અર્થ છે આસક્તિનો ત્યાગ કરવો. જીવનમાં તે માટે આપણે કર્મ કરતા સમયે પરિણામોની ચિંતા કર્યા વિના, સંપૂર્ણ ધ્યાન અને નિષ્ઠા સાથે કાર્ય કરવું જોઈએ. આમ કરવાથી મન પર ભાર હળવો થાય છે અને કાર્યમાં વધુ સંતોષ મળે છે."
     },
     "sources": {
       "en": {
@@ -2887,8 +2887,8 @@
         "license": "Unlicense (repo); verify original author rights before commercial launch"
       },
       "gu": {
-        "source_name": "Original plain-language paraphrase for prototype",
-        "license": "Prototype-Paraphrase"
+        "source_name": "JDhruv14/Bhagavad-Gita-QA (Gujarati explanation excerpt)",
+        "license": "MIT"
       }
     },
     "source_name": "gita/gita — Swami Sivananda",
@@ -3126,7 +3126,7 @@
     "translations": {
       "en": "He whose mind is not shaken by adversity, who does not long for pleasures, and is free from attachment, fear, and anger, is called a sage of steady wisdom.",
       "hi": "दुःखोंकी प्राप्ति होनेपर जिसके मनमें उद्वेग नहीं होता और सुखोंकी प्राप्ति होनेपर जिसके मनमें स्पृहा नहीं होती तथा जो राग, भय और क्रोधसे सर्वथा रहित हो गया है, वह मननशील मनुष्य स्थिरबुद्धि कहा जाता है।",
-      "gu": "જે દુઃખમાં ગભરાતો નથી, સુખ પાછળ દોડતો નથી, અને ભય તથા ક્રોધથી મુક્ત રહે છે, તે જ સ્થિતધી છે."
+      "gu": "'વીતરાગભયક્રોધ' એટલે જે મનુષ્યે રાગ (આસક્તિ), ભય (ડર) અને ક્રોધ (ગુસ્સો) છોડ્યા છે. આવું મન સ્વચ્છ અને સ્થિર રહે છે, કારણ કે આ ત્રણે ભાવો મનને ચંચળ બનાવે છે. સ્થિરબુદ્ધિ માટે એમાંથી મુક્તિ આવશ્યક છે."
     },
     "sources": {
       "en": {
@@ -3138,8 +3138,8 @@
         "license": "Unlicense (repo); verify original author rights before commercial launch"
       },
       "gu": {
-        "source_name": "Original plain-language paraphrase for prototype",
-        "license": "Prototype-Paraphrase"
+        "source_name": "JDhruv14/Bhagavad-Gita-QA (Gujarati explanation excerpt)",
+        "license": "MIT"
       }
     },
     "source_name": "gita/gita — Swami Sivananda",
@@ -3317,7 +3317,7 @@
     "translations": {
       "en": "When one thinks of objects, attachment to them arises; from attachment, desire is born; from desire, anger arises.",
       "hi": "विषयोंका चिन्तन करनेवाले मनुष्यकी उन विषयोंमें आसक्ति पैदा हो जाती है। आसक्तिसे कामना पैदा होती है। कामनासे क्रोध पैदा होता है। क्रोध होनेपर सम्मोह (मूढ़भाव) हो जाता है। सम्मोहसे स्मृति भ्रष्ट हो जाती है। स्मृति भ्रष्ट होनेपर बुद्धिका नाश हो जाता है। बुद्धिका नाश होनेपर मनुष्यका पतन हो जाता है।",
-      "gu": "જ્યારે મન વારંવાર કોઈ ઈચ્છા કે સરખામણીને વાગોળે છે, ત્યારે આસક્તિ વધે છે અને અપૂર્ણ ઈચ્છા ક્રોધ બની જાય છે."
+      "gu": "'સંગ'નો અર્થ છે લગાવ અથવા આસક્તિ, એટલે કે કોઈ વસ્તુ અથવા વિષય પ્રત્યે મનનું જોડાણ. 'કામ'નો અર્થ છે ઇચ્છા, ખાસ કરીને તીવ્ર લાલસા કે અનુરાગ. આ શ્લોકમાં, મનુષ્ય વિષયોની આસપાસ આસક્તિથી કામનાનો ઉદ્ભવ દર્શાવવામાં આવ્યો છે."
     },
     "sources": {
       "en": {
@@ -3329,8 +3329,8 @@
         "license": "Unlicense (repo); verify original author rights before commercial launch"
       },
       "gu": {
-        "source_name": "Original plain-language paraphrase for prototype",
-        "license": "Prototype-Paraphrase"
+        "source_name": "JDhruv14/Bhagavad-Gita-QA (Gujarati explanation excerpt)",
+        "license": "MIT"
       }
     },
     "source_name": "gita/gita — Swami Sivananda",
@@ -4197,7 +4197,7 @@
     "translations": {
       "en": "Therefore, without attachment, always perform the actions that should be done; for by performing actions without attachment, one reaches the Supreme.",
       "hi": "इसलिये तू निरन्तर आसक्तिरहित होकर कर्तव्य-कर्मका भलीभाँति आचरण कर; क्योंकि आसक्तिरहित होकर कर्म करता हुआ मनुष्य परमात्माको प्राप्त हो जाता है।",
-      "gu": "તેથી માનસિક ભાર અને આસક્તિ વગર તમારું જરૂરી કાર્ય નિરંતર કરતા રહો. આ શાંત કર્મ જ સાચી પ્રગતિ લાવે છે."
+      "gu": "'અસક્તઃ' નો અર્થ છે આસક્તિ વિના, એટલે કે કર્મના પરિણામ સાથે મનથી જોડાયેલા વગર. એનો અર્થશાસ્ત્ર એ છે કે વ્યક્તિ પોતાનું કાર્ય કરે, પણ તેના ફળ કે પરિણામ અંગે ચિંતા કે લાલચ રાખે નહીં. આ પ્રકારની સ્થિતિ મનને શાંતિ આપે છે અને કર્મને શુદ્ધ બનાવે છે."
     },
     "sources": {
       "en": {
@@ -4209,8 +4209,8 @@
         "license": "Unlicense (repo); verify original author rights before commercial launch"
       },
       "gu": {
-        "source_name": "Original plain-language paraphrase for prototype",
-        "license": "Prototype-Paraphrase"
+        "source_name": "JDhruv14/Bhagavad-Gita-QA (Gujarati explanation excerpt)",
+        "license": "MIT"
       }
     },
     "source_name": "gita/gita — Swami Sivananda",
@@ -7208,7 +7208,7 @@
     "translations": {
       "en": "One should raise oneself by one's own self alone; let not one lower oneself; for the self alone is one's own friend, and the self alone is one's own enemy.",
       "hi": "अपने द्वारा अपना उद्धार करे, अपना पतन न करे; क्योंकि आप ही अपना मित्र है और आप ही अपना शत्रु है।",
-      "gu": "પોતાની જાતને પોતાના ધૈર્યથી ઊંચી ઉઠાવો, પોતાને ક્યારેય નીચું ન પાડો. તમારું મન જ તમારો સાચો મિત્ર કે શત્રુ બની શકે છે."
+      "gu": "આ વાક્યનો અર્થ એ છે કે આપણું મન અને ભાવનાઓ આપણાં સુખ અને દુઃખના મુખ્ય કારણ બની શકે છે. જો આપણે મનને નિયંત્રિત કરીએ તો તે આપણો સારો મિત્ર બની જાય છે, પણ જો મન પર નિયંત્રણ ના રાખીએ તો એ આપણો સૌથી મોટો શત્રુ બની શકે છે."
     },
     "sources": {
       "en": {
@@ -7220,8 +7220,8 @@
         "license": "Unlicense (repo); verify original author rights before commercial launch"
       },
       "gu": {
-        "source_name": "Original plain-language paraphrase for prototype",
-        "license": "Prototype-Paraphrase"
+        "source_name": "JDhruv14/Bhagavad-Gita-QA (Gujarati explanation excerpt)",
+        "license": "MIT"
       }
     },
     "source_name": "gita/gita — Swami Sivananda",
@@ -7639,7 +7639,7 @@
     "translations": {
       "en": "As a lamp placed in a windless spot does not flicker, so is the Yogi of a controlled mind, who practices Yoga in the Self, compared.",
       "hi": "जैसे स्पन्दनरहित वायुके स्थानमें स्थित दीपककी लौ चेष्टारहित हो जाती है, योगका अभ्यास करते हुए वश में किए हुए चित्तवाले योगीके चित्तकी वैसी ही उपमा कही गयी है।",
-      "gu": "જેમ પવન વગરની જગ્યાએ દીવાની જ્યોત શાંત અને સ્થિર રહે છે, તેમ સંયમિત મન પણ અડગ અને શાંત રહે છે."
+      "gu": "યોગીના મનને વાયુરહિત સ્થાને સ્થિત દીપકની ઉપમાથી સમજાવવામાં આવ્યું છે. જે રીતે વાયુરહિત સ્થળે દીપક ઝૂલે નહીં, તેવી જ રીતે યોગીનું મન, જે ભગવાનના ધ્યાનમાં લીન છે, અડોલ રહે છે."
     },
     "sources": {
       "en": {
@@ -7651,8 +7651,8 @@
         "license": "Unlicense (repo); verify original author rights before commercial launch"
       },
       "gu": {
-        "source_name": "Original plain-language paraphrase for prototype",
-        "license": "Prototype-Paraphrase"
+        "source_name": "JDhruv14/Bhagavad-Gita-QA (Gujarati explanation excerpt)",
+        "license": "MIT"
       }
     },
     "source_name": "gita/gita — Swami Sivananda",
@@ -8129,7 +8129,7 @@
     "translations": {
       "en": "The Blessed Lord said, \"Undoubtedly, O mighty-armed Arjuna, the mind is difficult to control and restless; but with practice and dispassion, it can be restrained.\"",
       "hi": "श्रीभगवान् बोले -- हे महाबाहो ! यह मन बड़ा चञ्चल है और इसका निग्रह करना भी बड़ा कठिन है -- यह तुम्हारा कहना बिलकुल ठीक है। परन्तु हे कुन्तीनन्दन ! अभ्यास और वैराग्यके द्वारा इसका निग्रह किया जाता है।",
-      "gu": "નિઃશંક મન ચંચળ છે અને તેને શાંત કરવું મુશ્કેલ છે, પરંતુ નિયમિત અભ્યાસ અને બિનજરૂરી લગાવ છોડવાથી તે ધીમે ધીમે સ્થિર થાય છે."
+      "gu": "માં, શ્રી કૃષ્ણ મનને ચંચળ અને દમન કરવું મુશ્કેલ છે એમ વર્ણવે છે. તેઓ જણાવે છે કે મનને નિયંત્રણમાં લાવવા માટે નિયમિત અભ્યાસ અને વૈરાગ્યની જરૂર છે."
     },
     "sources": {
       "en": {
@@ -8141,8 +8141,8 @@
         "license": "Unlicense (repo); verify original author rights before commercial launch"
       },
       "gu": {
-        "source_name": "Original plain-language paraphrase for prototype",
-        "license": "Prototype-Paraphrase"
+        "source_name": "JDhruv14/Bhagavad-Gita-QA (Gujarati explanation excerpt)",
+        "license": "MIT"
       }
     },
     "source_name": "gita/gita — Swami Sivananda",
@@ -10899,7 +10899,7 @@
     "translations": {
       "en": "For those men who worship Me alone, thinking of no one else, for those ever-united, I secure what they have not already possessed and preserve what they already possess.",
       "hi": "जो अनन्य भक्त मेरा चिन्तन करते हुए मेरी उपासना करते हैं, मेरेमें निरन्तर लगे हुए उन भक्तोंका योगक्षेम (अप्राप्तकी प्राप्ति और प्राप्तकी रक्षा) मैं वहन करता हूँ।",
-      "gu": "જે લોકો સાચા વિશ્વાસ અને સ્થિર મનથી જોડાયેલા રહે છે, તેમની જરૂરિયાત અને સુરક્ષાની કાળજી હું પોતે રાખું છું."
+      "gu": "અનન્ય ચિંતનનો અર્થ છે, ભગવાનનો એકમાત્ર ચિંતન કરવામાં. જ્યારે ભક્તો પોતાનું મન અને હૃદય ભગવાનમાં એકાગ્ર કરે છે, તે સમયે તેઓ ભગવાન સાથે એકતા અનુભવે છે, જેનાથી તેઓને આધ્યાત્મિક શાંતિ અને સલામતી મળે છે."
     },
     "sources": {
       "en": {
@@ -10911,8 +10911,8 @@
         "license": "Unlicense (repo); verify original author rights before commercial launch"
       },
       "gu": {
-        "source_name": "Original plain-language paraphrase for prototype",
-        "license": "Prototype-Paraphrase"
+        "source_name": "JDhruv14/Bhagavad-Gita-QA (Gujarati explanation excerpt)",
+        "license": "MIT"
       }
     },
     "source_name": "gita/gita — Swami Sivananda",
@@ -15818,7 +15818,8 @@
     "life_situations": [],
     "translations": {
       "en": "They who, by the eye of knowledge, perceive the distinction between the field and its knower, as well as the liberation from the Nature of being, go to the Supreme.",
-      "hi": "इस प्रकार जो ज्ञानरूपी नेत्रसे क्षेत्र और क्षेत्रज्ञके अन्तर-(विभाग-) को तथा कार्य-कारणसहित प्रकृतिसे स्वयंको अलग जानते हैं, वे परमात्माको प्राप्त हो जाते हैं।"
+      "hi": "इस प्रकार जो ज्ञानरूपी नेत्रसे क्षेत्र और क्षेत्रज्ञके अन्तर-(विभाग-) को तथा कार्य-कारणसहित प्रकृतिसे स्वयंको अलग जानते हैं, वे परमात्माको प्राप्त हो जाते हैं।",
+      "gu": "આ રીતે જે લોકો જ્ઞાનરૂપી નેત્રથી ક્ષેત્ર અને ક્ષેત્રજ્ઞ વચ્ચેનો ભેદ તથા ભૂત-પ્રકૃતિમાંથી મુક્તિને જાણે છે, તેઓ પરમ તત્વ (પરમાત્મા) ને પ્રાપ્ત કરે છે."
     },
     "sources": {
       "en": {
@@ -15828,6 +15829,10 @@
       "hi": {
         "source_name": "gita/gita — Swami Ramsukhdas",
         "license": "Unlicense (repo); verify original author rights before commercial launch"
+      },
+      "gu": {
+        "source_name": "Original Gujarati translation added for completeness (BG-13.35)",
+        "license": "Project-Translation"
       }
     },
     "source_name": "gita/gita — Swami Sivananda",
@@ -20776,7 +20781,7 @@
     "translations": {
       "en": "Abandon all duties and take refuge in Me alone; I will liberate you from all sins; do not grieve.",
       "hi": "सम्पूर्ण धर्मोंका आश्रय छोड़कर तू केवल मेरी शरणमें आ जा। मैं तुझे सम्पूर्ण पापोंसे मुक्त कर दूँगा, चिन्ता मत कर।",
-      "gu": "બધા ભારે બોજ અને અપરાધભાવ છોડીને શાંત વિશ્વાસ સાથે આગળ વધો. ડરો નહીં અને શોક ન કરો."
+      "gu": "કૃષ્ણ કહે છે કે બધા ધર્મો અને કર્તવ્યોને મારી પાસે છોડી દે અને માત્ર મારી જ શરણમાં આવી જા. હું તને બધા પાપોથી મુક્ત કરીશ, ચિંતા ન કર."
     },
     "sources": {
       "en": {
@@ -20788,8 +20793,8 @@
         "license": "Unlicense (repo); verify original author rights before commercial launch"
       },
       "gu": {
-        "source_name": "Original plain-language paraphrase for prototype",
-        "license": "Prototype-Paraphrase"
+        "source_name": "JDhruv14/Bhagavad-Gita-QA (Gujarati explanation excerpt)",
+        "license": "MIT"
       }
     },
     "source_name": "gita/gita — Swami Sivananda",

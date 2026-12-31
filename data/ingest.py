@@ -4,8 +4,8 @@ Merges:
   1. gita/gita (Unlicense repo) — 701 Sanskrit shlokas, IAST, English (Swami Sivananda),
      and Hindi (Swami Ramsukhdas).
   2. JDhruv14/Bhagavad-Gita-QA (MIT) — Gujarati verse-aligned explanations (700 verses).
-  3. data/verses_sample.json — preserves curated themes, life_situations, and the 12
-     prototype Gujarati paraphrases so existing topics and RAG queries stay strong.
+  3. data/verses_sample.json — preserves curated themes and life_situations for the
+     12 core verses so existing topics and keyword retrieval stay strong.
 
 Outputs a DB-agnostic canonical file: data/verses_full.json
 Pass --load-db to upsert into the SQLite database (kanhaai_dev.db by default).
@@ -44,6 +44,15 @@ HI_SOURCE = {
 GU_QA_SOURCE = {
     "source_name": "JDhruv14/Bhagavad-Gita-QA (Gujarati explanation excerpt)",
     "license": "MIT",
+}
+GU_MANUAL_FALLBACKS = {
+    "BG-13.35": (
+        "આ રીતે જે લોકો જ્ઞાનરૂપી નેત્રથી ક્ષેત્ર અને ક્ષેત્રજ્ઞ વચ્ચેનો ભેદ તથા ભૂત-પ્રકૃતિમાંથી મુક્તિને જાણે છે, તેઓ પરમ તત્વ (પરમાત્મા) ને પ્રાપ્ત કરે છે."
+    ),
+}
+GU_MANUAL_SOURCE = {
+    "source_name": "Original Gujarati translation added for completeness (BG-13.35)",
+    "license": "Project-Translation",
 }
 
 _GU_SUMMARY_HINTS = (
@@ -134,17 +143,13 @@ def build_merged_verses() -> list[dict]:
             translations["hi"] = hi_text
             sources["hi"] = HI_SOURCE
 
-        if sample and sample.get("translations", {}).get("gu"):
-            translations["gu"] = sample["translations"]["gu"]
-            sources["gu"] = {
-                "source_name": sample.get("source_name", "Original plain-language paraphrase for prototype"),
-                "license": sample.get("license", "Prototype-Paraphrase"),
-            }
-        else:
-            gu_text = _pick_best_gujarati_answer(gu_by_ch_v.get((ch, vnum), []))
-            if gu_text:
-                translations["gu"] = gu_text
-                sources["gu"] = GU_QA_SOURCE
+        gu_text = _pick_best_gujarati_answer(gu_by_ch_v.get((ch, vnum), []))
+        if gu_text:
+            translations["gu"] = gu_text
+            sources["gu"] = GU_QA_SOURCE
+        elif vid in GU_MANUAL_FALLBACKS:
+            translations["gu"] = GU_MANUAL_FALLBACKS[vid]
+            sources["gu"] = GU_MANUAL_SOURCE
 
         merged.append(
             {

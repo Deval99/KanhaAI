@@ -90,12 +90,12 @@ BEGIN
         BLOCK "040904e4"
         BEGIN
             VALUE "CompanyName", "com.kanhaai" "\0"
-            VALUE "FileDescription", "kanha_ai" "\0"
+            VALUE "FileDescription", "Kanha AI" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
             VALUE "InternalName", "kanha_ai" "\0"
             VALUE "LegalCopyright", "Copyright (C) 2026 com.kanhaai. All rights reserved." "\0"
             VALUE "OriginalFilename", "kanha_ai.exe" "\0"
-            VALUE "ProductName", "kanha_ai" "\0"
+            VALUE "ProductName", "Kanha AI" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

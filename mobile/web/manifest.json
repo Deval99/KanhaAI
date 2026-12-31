@@ -1,11 +1,11 @@
 {
-    "name": "kanha_ai",
-    "short_name": "kanha_ai",
+    "name": "Kanha AI: Your Gita Companion",
+    "short_name": "Kanha AI",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#0E4D5C",
+    "theme_color": "#0E4D5C",
+    "description": "Calm, practical mental well-being guidance rooted in the Bhagavad Gita.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

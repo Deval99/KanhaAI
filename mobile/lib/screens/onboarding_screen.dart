@@ -511,17 +511,9 @@ class _BrandHeader extends StatelessWidget {
             ),
           ),
           child: Container(
-            width: 70,
-            height: 70,
+            width: 72,
+            height: 72,
             decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [
-                  Color(0xFF15677A),
-                  VrajColors.peacock,
-                ],
-              ),
               borderRadius: BorderRadius.circular(22),
               border: Border.all(color: VrajColors.gold, width: 1.75),
               boxShadow: const [
@@ -532,10 +524,11 @@ class _BrandHeader extends StatelessWidget {
                 ),
               ],
             ),
-            child: const Center(
-              child: Text(
-                '✦',
-                style: TextStyle(fontSize: 32, color: VrajColors.goldSoft),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(20),
+              child: Image.asset(
+                'assets/icon/kanha_ai_logo.png',
+                fit: BoxFit.cover,
               ),
             ),
           ),

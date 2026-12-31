@@ -37,8 +37,6 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   final _controller = TextEditingController();
-  bool _loadingForm = false;
-  String? _loadingTopicSlug;
 
   @override
   void dispose() {
@@ -48,23 +46,14 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Future<void> _submitForm() async {
     final text = _controller.text.trim();
-    if (text.length < 2 || _loadingForm || _loadingTopicSlug != null) return;
-    setState(() => _loadingForm = true);
-    try {
-      await widget.onAsk(text);
-    } finally {
-      if (mounted) setState(() => _loadingForm = false);
-    }
+    if (text.length < 2) return;
+    FocusScope.of(context).unfocus();
+    await widget.onAsk(text);
   }
 
   Future<void> _submitTopic(TopicItem topic) async {
-    if (_loadingForm || _loadingTopicSlug != null) return;
-    setState(() => _loadingTopicSlug = topic.slug);
-    try {
-      await widget.onAsk('Guide me on ${topic.title}');
-    } finally {
-      if (mounted) setState(() => _loadingTopicSlug = null);
-    }
+    FocusScope.of(context).unfocus();
+    await widget.onAsk('Guide me on ${topic.title}');
   }
 
   @override
@@ -112,7 +101,6 @@ class _HomeScreenState extends State<HomeScreen> {
                   const SizedBox(height: 8),
                   KanhaPrimaryButton(
                     label: 'Seek Guidance  ·  1 ✦',
-                    isLoading: _loadingForm,
                     onPressed: _submitForm,
                   ),
                 ],
@@ -136,7 +124,6 @@ class _HomeScreenState extends State<HomeScreen> {
               final t = widget.topics[i];
               return TopicPill(
                 title: t.title,
-                isLoading: _loadingTopicSlug == t.slug,
                 onTap: () => _submitTopic(t),
               );
             },

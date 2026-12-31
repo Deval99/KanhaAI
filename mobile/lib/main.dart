@@ -163,24 +163,27 @@ class _KanhaAppState extends State<KanhaApp> {
   }
 
   Future<void> _ask(String question) async {
-    try {
-      final res = await _api.ask(question, _lang);
-      if (!mounted) return;
-      setState(() => _credits = res.creditsRemaining);
-      _navKey.currentState?.push(
-        MaterialPageRoute<void>(
-          builder: (_) => AdviceScreen(
-            question: question,
-            result: res,
-            onFeedback: (r) => _api.sendFeedback(res.requestId, r),
-            allVerses: _verses,
-            chapterMap: {for (final ch in _chapters) ch.chapterNumber: ch},
-          ),
-        ),
-      );
-    } on InsufficientCreditsException {
+    if (_credits <= 0) {
       await _showRewardSheet();
+      return;
     }
+    _navKey.currentState?.push(
+      MaterialPageRoute<void>(
+        builder: (_) => AdviceScreen(
+          question: question,
+          loadResult: () => _api.ask(question, _lang),
+          onResultLoaded: (res) {
+            if (mounted) setState(() => _credits = res.creditsRemaining);
+          },
+          onInsufficientCredits: () {
+            _showRewardSheet();
+          },
+          onFeedback: (reqId, r) => _api.sendFeedback(reqId, r),
+          allVerses: _verses,
+          chapterMap: {for (final ch in _chapters) ch.chapterNumber: ch},
+        ),
+      ),
+    );
   }
 
   @override

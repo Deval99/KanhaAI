@@ -4,6 +4,19 @@ A calm mental well-being and life guidance app built around the Bhagavad Gita. I
 
 Right now it's a working full-stack prototype: FastAPI backend, 701 indexed Gita verses with local `bge-m3` embeddings, a small admin page, and a Flutter mobile app.
 
+## Screenshots
+
+<p align="center">
+  <img src="App_Screenshots/playstore/1.png" alt="Kanha AI Onboarding" width="260" />
+  &nbsp;&nbsp;
+  <img src="App_Screenshots/playstore/2.png" alt="Kanha AI Home and Daily Verse" width="260" />
+</p>
+<p align="center">
+  <img src="App_Screenshots/playstore/3.png" alt="Explore the Bhagavad Gita" width="260" />
+  &nbsp;&nbsp;
+  <img src="App_Screenshots/playstore/4.png" alt="Calm Guidance from the Gita" width="260" />
+</p>
+
 ## Project layout
 
 ```text
@@ -17,7 +30,7 @@ design/    HTML design board for the Vraj UI palette and screens
 ## Concepts in short
 
 **Gita dataset (`data/`)**
-`ingest.py` merges raw sources (`gita/gita` for 701 Sanskrit shlokas, transliteration, English and Hindi; `JDhruv14/Bhagavad-Gita-QA` for Gujarati; plus curated themes from `verses_sample.json`) into `data/verses_full.json` and `data/chapters.json`. Passing `--load-db` upserts them into SQLite.
+`ingest.py` merges raw sources (`gita/gita` for 701 Sanskrit shlokas, transliteration, English and Hindi; `JDhruv14/Bhagavad-Gita-QA` for 700 Gujarati explanations, plus an original `BG-13.35` Gujarati translation for 701/701/701 coverage; and curated `themes`/`life_situations` tags from `verses_sample.json` for 12 core verses) into `data/verses_full.json` and `data/chapters.json`. Passing `--load-db` upserts them into SQLite.
 
 **Hybrid RAG + RRF (`backend/app/rag/retriever.py`)**
 Instead of relying on one search method, `/ask` combines three:
